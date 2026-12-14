@@ -159,7 +159,7 @@ finish in 7 minutes at the current builder and is **not** re-run; the independen
 `deposit/` (zip `PaperAG39B-deposit.zip`) holds 61 files and `SHA256SUMS`; from a fresh unpack,
 `sha256sum -c SHA256SUMS` verifies **61/61**, and inside it:
 
-- `paper/` — the 19-page PDF, `paper.tex`, `PAPER.md`, the house build script and the format checker
+- `paper/` — the 18-page PDF, `paper.tex`, `PAPER.md`, the house build script and the format checker
   (`check_paper_format.py PAPER.md --pdf paper.pdf` → 0 failures, 0 warnings on the unpacked copy);
 - `records/` — GATE, SCOUT, this file, NUMBERS, the layer records, REVIEW_TRIAGE and the two referee
   reports;
@@ -172,3 +172,15 @@ finish in 7 minutes at the current builder and is **not** re-run; the independen
 
 The mapping step itself (`make_indep_cert.py`) needs the reference builder, so it is shipped for
 transparency but is not part of the standalone check.
+
+
+## 8. Typesetting correction (v1.0.1, 2026-12-13)
+
+The v1.0.0 PDF printed the markdown source's inline notation literally: `L_X`, `c_P`, `q^{r−1}`
+and the rest appeared with braces and underscores in the running text, because the source wrote them
+outside math delimiters and the builder does not convert them. The source now wraps that notation in
+math spans; the PDF is 18 pp, sha256
+`105c454dce60f0ebd8557a2932bac442eae7c1efcbd7d3882a6474665c57d332`, and the format checker reports
+0 failures and 0 warnings. No text, number, theorem or computation was changed in this correction;
+only the typesetting of the same source. The v1.0.0 PDF (19 pp) was
+`7db8e90fbe28fa11bd45fcffa7dffed4bc2c43e83b0afcf0efd14ad324279c88`.

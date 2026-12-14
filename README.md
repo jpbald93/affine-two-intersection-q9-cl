@@ -11,7 +11,7 @@ distributions, with a solver-free exact branch and bound for the pricing step. A
 computation for PG(3,9), every Cameron–Liebler line class of PG(n,9), n ≥ 4, is trivial. What remains
 of the q = 9 case is A₉: whether PG(3,9) has a class with parameter 36 or 37.
 
-The paper: [`paper/paper.pdf`](paper/paper.pdf) (19 pp), source [`paper/PAPER.md`](paper/PAPER.md).
+The paper: [`paper/paper.pdf`](paper/paper.pdf) (18 pp), source [`paper/PAPER.md`](paper/PAPER.md).
 This deposit is self-verifying: every file is listed in `SHA256SUMS` except `SHA256SUMS` itself, and
 `sha256sum -c SHA256SUMS` from a fresh clone verifies all 61.
 
@@ -68,9 +68,11 @@ statements.
 
 ## Publication
 
-Published as `v1.0.0` of this repository on the author's word, 13 December 2026; the release carries
-`paper/paper.pdf` and `PaperAG39B-deposit.zip`. The Zenodo record is the author's. The paper is
-licensed CC BY 4.0 (`LICENSE-paper.md`); the code is Apache 2.0 (`LICENSE-code.md`).
+Published as `v1.0.1` of this repository on the author's word, 13 December 2026; the release carries
+`paper/paper.pdf` and `PaperAG39B-deposit.zip`. v1.0.1 corrects the typesetting of the v1.0.0 PDF,
+which printed inline notation such as `q^{r-1}` and `L_X` literally; no text, number, theorem or
+computation was changed. The Zenodo record is the author's. The paper is licensed CC BY 4.0
+(`LICENSE-paper.md`); the code is Apache 2.0 (`LICENSE-code.md`).
 
 ## Cite
 

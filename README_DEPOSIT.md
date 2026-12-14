@@ -5,7 +5,7 @@ that produced its numbers.
 
 ## Layout
 
-- `paper/` — `paper.pdf` (19 pp), `paper.tex`, `PAPER.md` (the source), the house build script and the
+- `paper/` — `paper.pdf` (18 pp), `paper.tex`, `PAPER.md` (the source), the house build script and the
   format checker.
 - `records/` — `GATE.md` (signed prior-art gate), `SCOUT.md` (its evidence log), `VERIFICATION.md`
   (every re-run: commands, machine, hashes, numbers), `NUMBERS.md` (one notation, every count traced),
