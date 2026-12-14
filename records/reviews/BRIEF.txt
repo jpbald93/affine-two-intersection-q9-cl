@@ -1,0 +1,38 @@
+You are refereeing a mathematics paper. Read it as a careful specialist referee would, not as an editor.
+
+The paper merges two of the author's documents: an affine two-intersection / Cameron-Liebler draft, and a set of
+notes proving that four pairs of PG(4,9) are empty by an exact rational certificate. It is submitted to a
+combinatorics journal (finite geometry, design theory). The author's earlier paper [1] (cited throughout) is a
+published preprint with its own deposit; [AG39], cited as [24], is also published and its computation is
+unrestricted.
+
+Your job: find what is WRONG or UNSUPPORTED, in this order of importance.
+
+1. Mathematical correctness. Is every proof complete and correct? Check especially:
+   - Theorem 1 and its converse (Section 3): does the two-weight hypothesis really give a set of type (m,n)?
+   - Theorem 2 (Section 4): the quotient construction; is the section Y = pi cap X really of type (m,n) in the
+     affine plane, and is the count (|Y| - mq)/s = s(s±1)/2 right?
+   - Lemma 2.5 and the size roots (q^r ± s^r)/2.
+   - Proposition 4.3: the duality argument and the weights c = 4/15, -1/15, -2/5, and the parameter 36.
+   - Proposition 5.1 and the counts of Table-free text: are the indices, solid parameters and plane types right?
+   - Lemma 5.3 (three indices): the congruence step c = 1 mod 3 and the Bose-Burton step.
+   - Lemma 7.2: the arithmetic p0 = 820 + (1/2)(9x - (9/10)(91x - x^2)) and the consequences.
+   - Theorem 7.3: is the certificate argument (Farkas + shifted multiplier + pricing) logically complete? Is the
+     shift budget right (delta_x * 7381)? Is it legitimate that the pricing is proved by branch and bound over
+     the relaxation plus integrality?
+   - Theorem 8.2: does the combination of [1, Theorem F] with the four pairs really give triviality for every
+     n >= 4? Any gap in passing from PG(4,9) to PG(n,9), or from classes to Boolean degree-one functions?
+   - Lemma 11.1 (the twelve classes) and Lemma 11.3 (the planar invariants): any gap?
+   - Lemma 12.1 (1 mod 3 sets): check the algebra of the incidence and pair counts, and the t=10 argument.
+2. Claim/evidence alignment. Flag any sentence that claims more than the proof or the cited source gives
+   (novelty, "we have not found", "no certificate can", "equivalent", "forces"). Flag any statement of a
+   number that does not appear in the verification section or in the references.
+3. Internal consistency: notation, indices, cross-references, numbered statements actually proved.
+4. Presentation: what a referee would insist on before publication.
+
+Do NOT rewrite the paper. Do NOT praise. Output a numbered list of findings. Each finding: severity
+(BLOCKER / MAJOR / MINOR), the location (section, statement), what is wrong or unsupported, and what would fix
+it. Be concrete and terse. If a proof step is correct but unclear, say so as MINOR. If you believe a theorem is
+false, give the counterexample or the exact failing step.
+
+The paper follows.

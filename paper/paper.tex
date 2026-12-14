@@ -1,0 +1,1069 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{longtable}
+\usepackage{seqsplit}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{newunicodechar}
+% subscript and superscript letters that appear in Lean notation inside \\texttt
+\newunicodechar{ₐ}{\ensuremath{_{a}}}\newunicodechar{ₑ}{\ensuremath{_{e}}}
+\newunicodechar{ₕ}{\ensuremath{_{h}}}\newunicodechar{ᵢ}{\ensuremath{_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{_{j}}}\newunicodechar{ₖ}{\ensuremath{_{k}}}
+\newunicodechar{ₗ}{\ensuremath{_{l}}}\newunicodechar{ₘ}{\ensuremath{_{m}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}\newunicodechar{ₒ}{\ensuremath{_{o}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}\newunicodechar{ᵣ}{\ensuremath{_{r}}}
+\newunicodechar{ₛ}{\ensuremath{_{s}}}\newunicodechar{ₜ}{\ensuremath{_{t}}}
+\newunicodechar{ₓ}{\ensuremath{_{x}}}\newunicodechar{ᵏ}{\ensuremath{^{k}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}\newunicodechar{∏}{\ensuremath{\prod}}
+\newunicodechar{∑}{\ensuremath{\sum}}\newunicodechar{∅}{\ensuremath{\varnothing}}
+\newunicodechar{∀}{\ensuremath{\forall}}\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↦}{\ensuremath{\mapsto}}\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{∘}{\ensuremath{\circ}}\newunicodechar{≃}{\ensuremath{\simeq}}
+\newunicodechar{≅}{\ensuremath{\cong}}\newunicodechar{⊆}{\ensuremath{\subseteq}}
+
+\providecommand{\textquotesingle}{'}
+\providecommand{\textquotedbl}{"}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% A declaration of the development; the anchors resolve against the pinned tree.
+\urlstyle{tt}
+\newcommand{\src}[2]{\texttt{#1}:#2}
+
+\title{Af\/fine two-intersection sets and the q = 9 Cameron–Liebler classes in PG(n,9), n ≥ 4: a machine-checked reduction}
+\author{Josh Bald\\[2pt]
+Independent researcher, Ontario, Canada\\
+\texttt{jpbald93@gmail.com}\\
+ORCID: 0009-0002-1317-6489
+\thanks{\textcopyright\ 2026 Josh Bald. This paper is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), \url{https://creativecommons.org/licenses/by/4.0/}; the code of the supplementary archive is released under the Apache License 2.0, \url{https://www.apache.org/licenses/LICENSE-2.0}.}}
+\date{11 December 2026}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A set of type (m,n) in AG(r,q) is a set of points meeting every line in m or in n points, both numbers occurring. We show that such a set is the same thing as a Cameron--Liebler line class of PG(r,q) with no line at infinity and exactly two weights on the affine points, with parameter (\textbar X\textbar{} $-$ m q\^{}\{r$-$1\})/(n $-$ m); that a class with two affine weights conversely determines its set; and that the n-secants through a point at infinity form, in the quotient space, a set of the same type. For q = 9 the Cameron--Liebler problem in PG(n,9), n $\ge$ 4, reduces, after the classification of the trivial and the known classes, to four pairs (residue, size) of PG(4,9). A class at one of them would be, once solid sections of parameter 40 and 41 are excluded, the class of 6-secants of a set of type (3,6) in AG(4,9); no such set exists, by the author's earlier theorem. The remaining case is closed here by an exact rational Farkas certificate over a column-generation relaxation whose solid sections are integer index distributions, with a solver-free exact branch and bound for the pricing step. Hence no Cameron--Liebler line class of PG(4,9) has size 287 820 or 309 960 at residue 0, nor their complements at residue 1; and, assuming Marshall's computation for PG(3,9), every Cameron--Liebler line class of PG(n,9), n $\ge$ 4, is trivial. What remains of the q = 9 case is A$_9$ itself: whether PG(3,9) has a line class with parameter 36 or 37.
+\end{abstract}
+
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+A set X of points of AG(r,q) is of type (m,n) with respect to lines if 0 $\le$ m \textless{} n $\le$ q, every line
+meets X in exactly m or exactly n points, and both numbers occur. For r $\ge$ 3, Tallini Scafati {[}21{]}
+showed that if both numbers are proper then q = s$^{2}$ is an odd square and \{m,n\} = \{(q$-$s)/2, (q+s)/2\},
+with \textbar X\textbar{} = (q\^{}r ± s\^{}r)/2 (we quote this through Durante {[}10, \S{}2.2{]}); for r $\ge$ 3 the only sets with
+m = 0 or n = q are a point and its complement {[}10, Prop. 11, Cor. 12{]}. Non-trivial examples in
+dimension r $\ge$ 3 are not known. In affine planes they are rare: the sets of type (3,6) of AG(2,9)
+were classified by Penttila and Royle {[}18{]}, and an infinite family in AG(2,3\^{}\{2e\}) arises from the
+Cameron--Liebler line classes of Rodgers {[}19{]} and Feng--Momihara--Xiang {[}11{]}.
+
+A set L of lines of PG(3,q) is a Cameron--Liebler line class with parameter x if every line spread
+contains exactly x lines of L; equivalently its characteristic vector lies in the span of the point
+pencils {[}5, 17{]}, and this second form is the definition in PG(r,q). Besides the trivial classes
+there are infinite families in PG(3,q) with x = (q$^{2}$ ± 1)/2 {[}4, 11, 7, 14, 6, 2{]}, and the existence
+problem for other parameters is open; it is settled for q $\le$ 5 {[}13{]}. Line classes of AG(r,q) were
+introduced in {[}9, 8{]}, and Ihringer {[}15, \S{}4{]} attaches weights to a two-intersection set to obtain a
+Boolean degree-one function, remarking that affine sets are treated the same way. In PG(r,q), r $\ge$ 4,
+only trivial classes are known, and the author showed in {[}1{]} that there are no others for q = 7, 8.
+For q = 9 the method of {[}1{]} gives:
+
+\begin{quote}
+\textbf{({[}1, Theorem F{]}, using Marshall's computation {[}16{]}.)} Every Cameron--Liebler line class of
+PG(n,9), n $\ge$ 4, is trivial unless PG(3,9) has a class with parameter 36 or 46 and a class with
+parameter 37 or 45.
+\end{quote}
+
+In that case exactly four pairs (residue, size) of PG(4,9) survive --- (0, 287 820), (0, 309 960) and
+their complements (1, 295 282), (1, 317 422) {[}1, Remark 9.1(2){]} --- and {[}1, \S{}9{]} notes that a geometric
+realisation of the integer solutions there would consist of a solid without class lines and a set of
+type (3,6) in AG(4,9). The present paper connects the two problems, records the affine answer in dimension three (which is
+{[}AG39{]}'s theorem, not a new result here), and closes the four pairs.
+
+\textbf{Theorem 7.3.} There is no Cameron--Liebler line class of PG(4,9) with (r, \textbar L\textbar) = (0, 287 820) or
+(0, 309 960), and hence none with (1, 295 282) or (1, 317 422).
+
+\textbf{Theorem 8.2.} Assume Marshall's theorem {[}16{]}: PG(3,9) contains no set of type (2,5) with respect
+to lines. Then every Cameron--Liebler line class of PG(n,9), n $\ge$ 4, is trivial; every Boolean
+degree-one function on the Grassmann graph of k-spaces of PG(n',9), n' $\ge$ 5, is trivial; and every Cameron--Liebler line class of AG(n,9), n $\ge$ 4, is empty, the set of lines through a point, its complement, or the set of all lines.
+
+The tools are these. In Section 3 a set of type (m,n) of AG(r,q) is identified with a line class of
+PG(r,q) having no line at infinity and exactly two affine weights (\S{}3, Theorems 1 and 2): this is the
+affine form of Ihringer's device, with an explicit converse. Section 4 gives the parameter formula
+and the quotient construction: the n-secants through a point at infinity form a set of the same type
+in AG(r$-$1,q), which for q = 9, r = 3 turns a hypothetical (3,6)-set of AG(3,9) into line classes of
+PG(3,9) with parameters 36, 37, 45, 46 and so into the hypothesis of {[}1, Theorem F{]}. Section 5 shows
+that the counting system of {[}1{]} alone cannot exclude the four pairs --- its integer solutions include
+the counts a (3,6)-set would force --- and Section 6 shows that once solid sections of parameter 40
+and 41 are excluded the class is the 6-secant class of such a set. Section 7 proves Theorem 7.3: the
+four pairs are empty, because the relaxation in which every solid section is an integer index
+distribution is infeasible, and the infeasibility is certified exactly, without floating point and
+without an external solver. Section 8 deduces Theorem 8.2. Section 9 records what cyclic searches
+say about PG(3,9), Section 10 states what remains open, and the two appendices carry the
+classification of the twelve prime-order classes of A$\Gamma$L(3,9) with the planar catalogues, and the
+solid-level analysis of sets meeting every line in 1 (mod 3) points.
+
+The affine theorem of {[}AG39{]} is an input: it enters through Lemma 7.2, and without it the relaxation
+of Section 7 is feasible (Section 7.4). Its three-line use is worth stating at the outset, because
+it is the only place where the dimension-three affine result is needed: in a solid of parameter 36
+or 45 the points of index $-$1, 0, 2 alone would form a plane and a set of type (3,6) in the affine
+solid, and there is none.
+
+\hypertarget{preliminaries}{%
+\section{Preliminaries}\label{preliminaries}}
+
+Let $\theta$\_d = (q\^{}\{d+1\}$-$1)/(q$-$1), the number of points of PG(d,q); a point of PG(r,q) lies on $\theta$\_\{r$-$1\}
+lines and on $\rho$ = (q$^{4}$$-$1)(q$^{3}$$-$1)/((q$^{2}$$-$1)(q$-$1)) planes, and a plane lies in q+1 solids (for PG(4,q);
+in general a plane of PG(r,q) lies in $\theta$\_\{r$-$3\} solids). Throughout, r is both the dimension of the affine space AG(r,q) and the residue of a class; the two
+never occur in the same formula, and in the projective sections the dimension is written n or 4, so no
+ambiguity arises. For a set L of lines let u\_P be the number of lines of L through the point P; Star(P) is the set of all lines through P and Line(U) the set of all
+lines contained in a subspace U.
+
+\textbf{Lemma 2.1.} A set L of lines of PG(r,q), r $\ge$ 3, is a Cameron--Liebler line class if and only if
+there are rational weights c\_P with $\Sigma$\_\{P$\in$$\ell$\} c\_P = $\chi$\_L($\ell$) for every line $\ell$. The weights are unique;
+with x = $\Sigma$\_P c\_P, \textbar L\textbar{} = x$\theta$\_\{r$-$1\}, u\_P = ($\theta$\_\{r$-$1\}$-$1)c\_P + x, and $\Sigma$\_P c\_P$^{2}$ = x($\theta$\_\{r$-$1\}$-$x)/($\theta$\_\{r$-$1\}$-$1).
+
+\emph{Proof.} The first statement is the definition. Let N be the point--line incidence matrix; then
+N\^{}TN = ($\theta$\_\{r$-$1\}$-$1)I + J is non-singular, which gives uniqueness. Summing $\chi$\_L = Nc over all lines gives
+\textbar L\textbar{} = $\theta$\_\{r$-$1\}x; summing the line sums through P gives u\_P = $\theta$\_\{r$-$1\}c\_P + $\Sigma$\_\{Q$\ne$P\} c\_Q; and
+\textbar L\textbar{} = $\Sigma$\_$\ell$ $\chi$\_L($\ell$)$^{2}$ = c\^{}T N\^{}T N c = ($\theta$\_\{r$-$1\}$-$1)$\Sigma$ c\_P$^{2}$ + x$^{2}$. $\blacksquare$
+
+In PG(4,q) this reads \textbar L\textbar{} = $\theta$$_3$C with C = $\Sigma$ c\_P; a solid T has parameter x\_T = c(T) = $\Sigma$\_\{P$\in$T\}c\_P $\in$ $\mathbb{Z}$;
+a plane $\pi$ contains m\_$\pi$ = (q+1)c($\pi$) lines of L; a point P lies on $\sigma$\_P = ($\theta$$_3$$-$1)c\_P + C lines of L; and
+for P $\in$ T, P $\in$ $\pi$,
+
+s\_P\^{}T = q(q+1)c\_P + x\_T, n\_P\^{}$\pi$ = q c\_P + c($\pi$).
+
+\textbf{Lemma 2.2 (residue and index).} (a) There is r $\in$ \{0,\ldots,q\} with m\_$\pi$ $\equiv$ r (mod q+1) for every plane $\pi$,
+and C + qr/(q+1) $\in$ $\mathbb{Z}$. (b) For every point P there is k\_P $\in$ $\mathbb{Z}$ with q(q+1)c\_P = (q+1)k\_P $-$ r; for
+P $\in$ $\pi$, n\_P\^{}$\pi$ = k\_P + j\_$\pi$ $\in$ {[}0, q+1{]}, where j\_$\pi$ = (m\_$\pi$ $-$ r)/(q+1) $\in$ $\mathbb{Z}$.
+
+\emph{Proof.} {[}1, Lemmas 2.2 and 2.3{]}. $\blacksquare$
+
+We call r the residue, k\_P the index of P and j\_$\pi$ the type of $\pi$; a plane of type j has weight sum
+c($\pi$) = j + r/(q+1) and j $\ge$ 0.
+
+\textbf{Lemma 2.3.} Let L be a class of PG(r,q), r $\ge$ 3, and H a hyperplane. (a) If L has no line in H, its
+weights vanish on H and every point of H has degree x. (b) Line(H) is a class, with weight 1/(q+1) on
+H and $-$1/(q(q+1)) elsewhere; unions and differences of disjoint classes are classes. (c) For r = 3, if L is disjoint from Line(H), the parameter of L $\cup$ Line(H) is x + 1, that of the
+complement is q$^{2}$ + 1 $-$ x, and a duality maps L to a class with the same parameter, exchanging point
+degrees and plane degrees.
+
+\emph{Proof.} (a) The weights restricted to H have all line sums 0, and r$-$1 $\ge$ 2, so they vanish by the
+non-singularity of Lemma 2.1; then u\_P = x. (b) A line of H has q+1 points of H, a line not in H one
+point of H and q others, so the weight sums are 1 and 0. (c) The parameter of Line(H) is
+$\theta$$_2$/(q+1) $-$ q$^{3}$/(q(q+1)) = 1, that of all lines is q$^{2}$+1. $\blacksquare$
+
+\textbf{Lemma 2.4.} A set of affine lines of AG(r,q) is a class in the sense of {[}9, 8{]} (its characteristic
+vector is a linear combination of affine point pencils) if and only if it is a line class of PG(r,q),
+and then its weights vanish on H$\infty$.
+
+\emph{Proof.} Extending affine weights by 0 on H$\infty$ keeps every affine line sum and gives sum 0 on the lines
+of H$\infty$; conversely Lemma 2.3(a). $\blacksquare$
+
+\textbf{Lemma 2.5 (counting a two-intersection set).} Let X be a set of points of AG(r,q), every line
+meeting it in m or in n points. Then
+
+\textbar X\textbar$^{2}$ $-$ \textbar X\textbar(1 + $\theta$\_\{r$-$1\}(m+n$-$1)) + mn q\^{}\{r$-$1\}$\theta$\_\{r$-$1\} = 0. (1)
+
+\emph{Proof.} $\Sigma$\_$\ell$ (\textbar $\ell$$\cap$X\textbar$-$m)(\textbar $\ell$$\cap$X\textbar$-$n) = 0 over the q\^{}\{r$-$1\}$\theta$\_\{r$-$1\} affine lines, with $\Sigma$\_$\ell$\textbar $\ell$$\cap$X\textbar{} = $\theta$\_\{r$-$1\}\textbar X\textbar{}
+and $\Sigma$\_$\ell$\textbar $\ell$$\cap$X\textbar(\textbar $\ell$$\cap$X\textbar$-$1) = \textbar X\textbar(\textbar X\textbar$-$1). $\blacksquare$
+
+\hypertarget{affine-sets-are-line-classes-with-two-weights}{%
+\section{Affine sets are line classes with two weights}\label{affine-sets-are-line-classes-with-two-weights}}
+
+\textbf{Theorem 1.} Let r $\ge$ 3, let H$\infty$ be a hyperplane of PG(r,q) and AG(r,q) = PG(r,q) $\setminus$ H$\infty$.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  If X is a set of type (m,n) in AG(r,q), the set L\_X of affine lines meeting X in n points is a
+  line class of PG(r,q) with no line in H$\infty$, with parameter
+\end{enumerate}
+
+x = (\textbar X\textbar{} $-$ m q\^{}\{r$-$1\})/(n $-$ m),
+
+and with weight (q$-$m)/(q(n$-$m)) on X, $-$m/(q(n$-$m)) on the other affine points and 0 on H$\infty$.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Conversely, if L is a line class with no line in H$\infty$ whose weights take exactly two values on the
+  affine points, then the affine points of larger weight form a set X of type (m,n) and L = L\_X.
+\end{enumerate}
+
+\emph{Proof.} (a) Put $\alpha$ = (q$-$m)/(q(n$-$m)), $\beta$ = $-$m/(q(n$-$m)) and c\_P = $\alpha$ on X, $\beta$ on AG(r,q) $\setminus$ X, 0 on H$\infty$. An
+affine line $\ell$ has one point at infinity and q affine points, k $\in$ \{m,n\} of them in X, so
+$\Sigma$\_\{P$\in$$\ell$\}c\_P = k$\alpha$ + (q$-$k)$\beta$ = (k$-$m)/(n$-$m), which is 1 for k = n and 0 for k = m; a line of H$\infty$ has sum 0.
+By Lemma 2.1, L\_X is a class, with parameter $\alpha$\textbar X\textbar{} + $\beta$(q\^{}r$-$\textbar X\textbar) = (\textbar X\textbar$-$mq\^{}\{r$-$1\})/(n$-$m).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  By Lemma 2.3(a) the weights vanish on H$\infty$; let $\alpha$ \textgreater{} $\beta$ be the two affine values and X the affine
+  points of weight $\alpha$. An affine line with k points in X has sum k$\alpha$ + (q$-$k)$\beta$ $\in$ \{0,1\}, so k takes at most
+  two values m \textless{} n, with k = n exactly on the lines of L. If only one value occurred, L would be empty
+  or all affine lines; by uniqueness its weights would then be 0, respectively 1/q, on every affine
+  point, contradicting the two values. Hence X is of type (m,n) and L = L\_X. $\blacksquare$
+\end{enumerate}
+
+\textbf{Remark 3.1.} (1) The complement AG(r,q) $\setminus$ X has type (q$-$n, q$-$m), and its class is the set of affine
+lines not in L\_X. (2) A point P $\in$ H$\infty$ has degree x, and the q\^{}\{r$-$1\} affine lines through it partition
+AG(r,q); if t of them meet X in n points then nt + m(q\^{}\{r$-$1\}$-$t) = \textbar X\textbar, so t = x --- the count of
+Theorem 1 seen directly. (3) For r = 3 the degrees on X, on the other affine points and on H$\infty$ are
+x + (q+1)(q$-$m)/(n$-$m), x $-$ (q+1)m/(n$-$m) and x; in general replace q+1 by $\theta$\_\{r$-$2\}. (4) The first half of
+Theorem 1 is the affine form of the device of {[}15, \S{}4{]}; the converse is the part we have not found in
+the literature, and it is two lines from Lemma 2.1 and Lemma 2.3(a).
+
+\hypertarget{sizes-the-parameter-and-a-quotient}{%
+\section{Sizes, the parameter, and a quotient}\label{sizes-the-parameter-and-a-quotient}}
+
+\textbf{Theorem 2.} Let r $\ge$ 3, q = s$^{2}$ an odd square, and X a set of type ((q$-$s)/2, (q+s)/2) in AG(r,q)
+with \textbar X\textbar{} = (q\^{}r ± s\^{}r)/2. Then L\_X has parameter (q\^{}\{r$-$1\} ± s\^{}\{r$-$1\})/2, and for every P $\in$ H$\infty$ the x
+lines of L\_X through P, viewed as points of the quotient space AG(r,q)/P $\cong$ AG(r$-$1,q), form a set of
+the same type.
+
+\emph{Proof.} Let q = s$^{2}$ and (m,n) = ((q$-$s)/2,(q+s)/2). The two roots of (1) are (q\^{}r ± s\^{}r)/2, a direct
+check; and x = (\textbar X\textbar{} $-$ mq\^{}\{r$-$1\})/s = ((q\^{}r ± s\^{}r) $-$ (q$-$s)q\^{}\{r$-$1\})/(2s) = (q\^{}\{r$-$1\} ± s\^{}\{r$-$1\})/2.
+
+For the quotient, fix P $\in$ H$\infty$ and let T be the set of lines of L\_X through P, as points of
+AG(r,q)/P. A line of the quotient is an affine plane $\pi$ through P, partitioned by the q affine lines
+of $\pi$ through P. The section Y = $\pi$ $\cap$ X is of type (m,n) in $\pi$: a set meeting every line of AG(2,q) in
+the same number k of points has k $\in$ \{0,q\}, and 0 \textless{} m \textless{} n \textless{} q. By (1) for r = 2, which reads
+\textbar Y\textbar$^{2}$ $-$ q$^{2}$\textbar Y\textbar{} + q$^{2}$(q$^{2}$$-$1)/4 = 0, \textbar Y\textbar{} = (q$^{2}$ ± q)/2. The number of lines of L\_X through P inside $\pi$ is
+(\textbar Y\textbar{} $-$ mq)/s = (±q + sq)/(2s) = s(s±1)/2, which is n or m. So T meets every line of the quotient in m
+or n points, and both occur, since a set meeting every line of AG(r$-$1,q), r$-$1 $\ge$ 2, in one fixed
+number of points meets it in 0 or q. $\blacksquare$
+
+For q = 9 we have s = 3, (m,n) = (3,6), \textbar X\textbar{} $\in$ \{351,378\} and x $\in$ \{36,45\} when r = 3. \textbf{Corollary 3.}
+A set of type (3,6) in AG(3,9) gives line classes of PG(3,9) with parameters 36, 37, 45 and 46: L\_X
+and L\_X $\cup$ Line(H$\infty$), and their complements. So 36 and 37 would both be realised: this is the exceptional case of {[}1, Theorem F{]}, and the four pairs of {[}1, Remark 9.1(2){]} would be the only ones left.
+
+\emph{Proof.} Theorem 2 with r = 3 gives parameter 36 (351 points) or 45 (378); Lemma 2.3(c) adds
+Line(H$\infty$) (37, 46) and takes complements (45, 46 and 37, 36). $\blacksquare$
+
+\textbf{Remark 4.1.} A direct enumeration of 0 $\le$ m \textless{} n $\le$ 9, 1 $\le$ \textbar X\textbar{} $\le$ 728 under (1), the integrality of
+the two affine degrees and of the number of n-lines, and x $\in$ \{36,45\}, leaves only (3,6,351) and
+(3,6,378); this is an independent check of Tallini Scafati's restriction at q = 9. For 351 points every
+plane section has 36 or 45 points, and the nine planes of a parallel class partition X, so each
+parallel class has six sections with 36 points and three with 45. In L\_X the affine planes have
+degrees 30 and 60 and the plane at infinity degree 0; the points have degree 56 on X, 26 off it and
+36 on H$\infty$. The planar sections are those of {[}18{]}.
+
+\textbf{Remark 4.2.} Counting alone does not force the affine structure: in the counting relaxation of
+{[}1, \S{}6{]} for a class of parameter 36 with a plane without class lines, the certified linear-programming
+bounds still allow point degrees other than 26, 36 and 56. The integer solutions of that relaxation that we found have the degree distributions of the dual of L\_X and of L\_X $\cup$ Line(H$\infty$) for \textbar X\textbar{} = 351
+(Section 5).
+
+\hypertarget{a-projective-form}{%
+\subsection{A projective form}\label{a-projective-form}}
+
+\textbf{Proposition 4.3.} AG(3,9) contains a set of type (3,6) if and only if PG(3,9) contains a point P$_0$
+and a set Z of points not containing P$_0$ such that every line through P$_0$ meets Z in exactly 3 points
+and every other line meets Z in 2 or 5 points. Such a Z has 273 points, and every plane not through
+P$_0$ meets it in 26 or 35 points.
+
+\emph{Proof.} Let X be of type (3,6) with 351 points (replace X by its complement if \textbar X\textbar{} = 378). Apply a
+duality $\delta$, let P$_0$ = $\pi$$\infty$\^{}$\delta$ and let Z be the set of images of the 273 affine planes that meet X in 45
+points. A line through P$_0$ is the image of a line $\ell$ $\subset$ $\pi$$\infty$; the planes through $\ell$ are $\pi$$\infty$ and a parallel
+class, three of whose planes meet X in 45 points. Any other line is the image of an affine line $\ell$
+meeting X in k $\in$ \{3,6\} points; the ten planes through $\ell$ are affine and $\Sigma$\_\{$\sigma$$\supset$$\ell$\}\textbar $\sigma$$\cap$X\textbar{} = 9k + 351, so if
+s of them have 45 points then 360 + 9s = 9k + 351 and s = k$-$1 $\in$ \{2,5\}.
+
+Conversely let P$_0$ and Z be as stated. The lines through P$_0$ partition the other points, so
+\textbar Z\textbar{} = 91$\cdot$3 = 273. Put c = 4/15 on Z, c = $-$1/15 on the other points $\ne$ P$_0$, and c\_\{P$_0$\} = $-$2/5. A line
+through P$_0$ has weight sum $-$2/5 + (4$\cdot$3$-$6)/15 = 0; another line with k points in Z has sum
+(5k$-$10)/15 $\in$ \{0,1\}. By Lemma 2.1 the lines of sum 1 form a class L$'$ with parameter
+273$\cdot$4/15 $-$ 546/15 $-$ 2/5 = 36, in which P$_0$ has degree 90$\cdot$($-$2/5) + 36 = 0. A plane $\sigma$ does not contain P$_0$ meets Z in a
+set of type (2,5) of PG(2,9); counting points and pairs on its 91 lines gives \textbar $\sigma$$\cap$Z\textbar$^{2}$ $-$ 61\textbar $\sigma$$\cap$Z\textbar{} + 910 = 0,
+so \textbar $\sigma$$\cap$Z\textbar{} $\in$ \{26,35\}, and the degree of $\sigma$ in L$'$ is (50\textbar $\sigma$$\cap$Z\textbar{} $-$ 910)/15 $\in$ \{26,56\}. By Lemma 2.3(c) the
+dual of L$'$ is a class with parameter 36, no line in the plane P$_0$\^{}$\delta$, and exactly two degrees, 26 and
+56, elsewhere; by Theorem 1 the points of degree 56 form a set of type (3,6) in AG(3,9). $\blacksquare$
+
+So a set of type (3,6) in AG(3,9) is a pointed version of the sets of type (2,5) that Marshall
+excluded {[}16{]}: the 91 lines through P$_0$ meet Z in 3 points instead of 2 or 5. Marshall's search does
+not cover it, but his encoding applies with this one change; the corresponding CNF (254 072
+variables, 1 243 610 clauses) is in the author's package and was not solved. It is not needed here:
+{[}AG39{]} settles the affine question unrestricted.
+
+\hypertarget{counting-cannot-exclude-the-pairs}{%
+\section{Counting cannot exclude the pairs}\label{counting-cannot-exclude-the-pairs}}
+
+Let A$_9$ = \{x $\in$ \{26,30,32,36,37\} : PG(3,9) has a line class with parameter x or 82$-$x\}. Let L be a class of
+PG(4,9) at one of the four pairs. We use the conventions of {[}1, \S{}\S{}3, 9{]}: a class
+of PG(4,9) with \textbar L\textbar{} = $\theta$$_3$C has residue r $\equiv$ 10C (mod 10), a point P has index k\_P with
+c\_P = (10k\_P $-$ r)/90, a solid section with parameter x gives the point P inside it the degree
+10k\_P $-$ r + x, a plane has type j if its weight sum is j + r/10, and a line of type t is the
+multiset of the indices of its ten points, with $\Sigma$\_\{P$\in$$\ell$\}k\_P = r + 9$\chi$\_L($\ell$).
+
+\textbf{Proposition 5.1.} Let X be a set of type (3,6) in AG(4,9) = PG(4,9) $\setminus$ H with \textbar X\textbar{} = 3240, and put
+X̄ = AG(4,9) $\setminus$ X.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  L\_X has 287 820 lines, parameter C = 351 and residue 0; the indices are 2 on X, $-$1 on X̄ and 0 on
+  H. Its solid sections are H (parameter 0) and, in each of the 820 parallel classes of affine solids,
+  six solids meeting X in 351 points (parameter 36) and three meeting it in 378 points (parameter 45).
+  Every affine plane meets X in 36 points (type j = 3) or 45 points (j = 6); the planes of H have j = 0.
+\item
+  L\_X $\cup$ Line(H) has 295 282 lines and residue 1; the indices are 2, $-$1 and 1, the solid parameters
+  82 (H), 37 and 46, and the planes of H have j = 9.
+\item
+  For \textbar X\textbar{} = 3321 the same holds with 309 960 and 317 422 lines, the \emph{frequencies} of 351 and 378, of 36 and 45 (of 37 and 46), and of the plane types 3 and 6
+  exchanged --- the assignments stay as in (a): 351 points still give parameter 36 and 378 give 45.
+\end{enumerate}
+
+\emph{Proof.} The sizes are those of Theorem 2 with r = 4 (\textbar X\textbar{} = (6561 ± 81)/2), and \textbar L\_X\textbar{} = x$\theta$$_3$ = 351$\cdot$820.
+The weights 2/9, $-$1/9, 0 of Theorem 1 give the indices; for (b) add the weights of Line(H) (Lemma
+2.3(b)), 1/10 on H and $-$1/90 elsewhere, which gives r = 1 and indices 2, $-$1, 1. Every affine solid S
+meets X in a set of type (3,6) of S $\setminus$ H $\cong$ AG(3,9), so \textbar S$\cap$X\textbar{} $\in$ \{351,378\}, and L\_X $\cap$ Line(S) = L\_\{S$\cap$X\}
+has parameter 36 or 45 (Theorem 2). The nine solids of a parallel class partition X, so
+351a + 378(9$-$a) = 3240 and a = 6. Planes: as in Section 4, \textbar $\pi$$\cap$X\textbar{} $\in$ \{36,45\}, with weight sums
+(3\textbar $\pi$$\cap$X\textbar{} $-$ 81)/9 $\in$ \{3,6\}. In (b) every affine solid gains the 91 lines of its plane at infinity, and H
+gains all its lines. $\blacksquare$
+
+The 62 non-zero unknowns of the resulting counts --- the numbers of points of each index, solids of
+each parameter and planes of each type, and the three kinds of incident pairs --- are written down in
+the verification package (\texttt{ag4\_point.py}) and evaluated in exact rational arithmetic on two
+implementations of the line--flag system of {[}1, \S{}9.1{]} for A = \{26,30,36,37\} at all four pairs,
+including the bound display and the rows of {[}1, Lemma 9.2{]}. No row and no bound is violated at any of
+the four pairs (Section 13). As controls, for A = \{26,30,36\} and A = \{26,30,37\} the same counts are
+not solutions: the parameter 45 (respectively 36) is not admitted, and {[}1, Lemma 9.2(a){]} forbids a
+plane without class lines in a solid of parameter 36 when 37 is not admitted --- which agrees with the
+certificates of {[}1{]} for those sets.
+
+\textbf{Theorem 5.2.} No certificate over the counting system of {[}1, \S{}9.1{]} alone --- its rows, its bound
+display and the rows of {[}1, Lemma 9.2{]} --- excludes the four pairs.
+
+\emph{Proof.} The counts of Proposition 5.1 are a non-negative integer solution of that system at each of
+the four pairs, as evaluated in Section 13; a certificate would exclude every solution. $\blacksquare$
+
+Theorem 5.2 is the precise form of Theorem D(a) of the author's earlier draft, which this paper replaces. It is not in contradiction with Theorem
+7.3: what excludes the pairs is the integrality of the solid types together with {[}AG39{]}, neither of
+which the counting system can express --- the solid types of Section 7 are distributions inside a
+solid, and {[}AG39{]} enters through Lemma 7.2. The two statements are about different systems, and that
+difference is what Section 7 supplies.
+
+\textbf{Lemma 5.3.} Let L be a class of PG(4,9) at one of the four pairs, and put k\_H = r. If the points of
+L have only the indices $-$1, k\_H and 2, then the points of index k\_H form a solid H, the points of
+index 2 form a set X of type (3,6) in AG(4,9) = PG(4,9) $\setminus$ H, and L = L\_X if r = 0, L = L\_X $\cup$ Line(H) if
+r = 1.
+
+\emph{Proof.} The numbers n\_\{$-$1\}, n\_\{k\_H\}, n$_2$ satisfy $\Sigma$ n\_k = $\theta$$_4$, $\Sigma$ c\_k n\_k = C and $\Sigma$ c\_k$^{2}$ n\_k = C($\theta$$_3$$-$C)/($\theta$$_3$$-$1)
+(Lemma 2.1), with c\_k = (10k$-$r)/90; this gives n\_\{k\_H\} = 820 and \{n$_2$, n\_\{$-$1\}\} = \{3240, 3321\}. A line with
+a, b, c points of index 2, $-$1, k\_H has a+b+c = 10 and index sum 2a $-$ b + k\_H c = 3a + (1+k\_H)c $-$ 10 $\in$
+\{r, r+9\}; in both cases this forces c $\equiv$ 1 (mod 3), in particular c $\ge$ 1. So the 820 = $\theta$$_3$ points of
+index k\_H meet every line, and by the theorem of Bose and Burton {[}3{]} they form a hyperplane H. A line
+of H has c = 10, a = 0 and index sum 10k\_H, so it lies in L exactly when r = 1. Every other line has
+c = 1, hence a $\in$ \{3,6\}, and it lies in L exactly when a = 6. $\blacksquare$
+
+This makes precise the remark in {[}1, \S{}9{]} on its integer solutions at these pairs.
+
+\hypertarget{excluding-solid-sections-of-parameter-40-and-41}{%
+\section{Excluding solid sections of parameter 40 and 41}\label{excluding-solid-sections-of-parameter-40-and-41}}
+
+The linear relaxation alone does not force three indices. It does once the solid parameters next to
+(q$^{2}$±1)/2 are excluded.
+
+\textbf{Theorem 6.1.} Let L be a line class of PG(4,9) whose solid sections have parameters as in {[}1,
+Theorem F{]} with 36 and 37 both admitted --- that is, in \{26, 30, 36, 37, 40, 41\}, their complements, and
+the trivial values --- at one of the four pairs. If no solid section of L has parameter 40 or 41 (for
+r = 0), respectively 41 or 42 (for r = 1), then L = L\_X, respectively L = L\_X $\cup$ Line(H), for a set X
+of type (3,6) in AG(4,9) = PG(4,9) $\setminus$ H.
+
+\emph{Proof.} Every such class gives a non-negative integer solution of the line--flag system with the bound
+display and the rows of {[}1, Lemma 9.2{]}, now with N$_4$$_0$ = N$_4$$_1$ = 0 (respectively N$_4$$_1$ = N$_4$$_2$ = 0). For this
+system every non-negative integer solution has $\Sigma$\_\{k$\notin$\{$-$1,k\_H,2\}\} n\_k = 0 once an exact upper bound below 1 is certified for that sum --- and exact weak duality certifies one at each of the four pairs (the largest, 1.16$\cdot$10$^{-3}$, is still far below 1): the multipliers are the floating-point
+duals of a scaled simplex solve, taken as exact dyadic rationals, and the bound
+$\Sigma$\_i y\_i$\cdot$side\_i + max\_box(e $-$ A\^{}T y)$\cdot$z is evaluated in rational arithmetic. The multipliers are stored
+(one file per pair and implementation), and the same script with \texttt{CHECK=file} rebuilds the system and
+re-evaluates the bound from the stored multipliers without any solver; as a control, the same
+multipliers give bounds above 10$^{6}$ when the exclusion is dropped. Since the n\_k are integers,
+n\_k = 0 for k $\notin$ \{$-$1, k\_H, 2\}, and Lemma 5.3 applies. $\blacksquare$
+
+Both exclusions are needed, on the evidence of two recorded controls of the earlier draft: with only
+N$_4$$_0$ = 0 the floating-point optimum is 5353.5, and with N$_4$$_1$ = N$_5$$_6$ = 0 (the second control) it is 5412.9.
+These are optima of the relaxed linear programs, not bounds obtained with fixed multipliers. For r = 1 the excluded parameters are the complements of those for r = 0, as they should be,
+since the classes of residue 1 are the complements of those of residue 0.
+
+\textbf{Corollary 6.2.} Assume {[}16{]}. If AG(3,9) contains no set of type (3,6), then {[}1, Theorem F{]} holds
+with its hypothesis replaced by: no class of PG(4,9) at the four pairs has a solid section with
+parameter 40, 41 or 42. In other words, the case left open by {[}1{]} splits into Problem 10.1 and the
+question whether a class at these pairs can have such a section.
+
+\emph{Proof.} If 36 and 37 are not both realised, {[}1, Theorem F{]} applies. Otherwise only the four pairs
+survive {[}1, Remark 9.1(2){]}; a class there without such sections is L\_X or L\_X $\cup$ Line(H) by Theorem
+6.1, and X restricts to a set of type (3,6) in an affine solid, which does not exist by {[}AG39{]}. $\blacksquare$
+
+\textbf{Remark 6.3.} Without the exclusion the relaxation does not force three indices. At (0, 287 820),
+maximising $\Sigma$\_\{k$\notin$\{$-$1,0,2\}\} n\_k over the line--flag system gives 5412.9 (floating point), with the
+indices $-$2, $-$1, 0, 1, 3 and solid parameters 0, 36, 40, 45, 81 in the optimum; adding a solid without
+class lines does not change it, and each of n\_\{$-$3\}, n\_\{$-$2\}, n$_1$, n$_3$, n$_4$ can be positive. In every such
+optimum the solids of parameter 40 or 41 carry the other indices, and Theorem 6.1 shows that this is
+the only way out. Integer searches with CP-SAT (on the point, solid and plane part of the system) and
+HiGHS (on the whole system, with the point, solid and plane unknowns integer) for a solution with
+another index found none, but did not finish within 40 and 95 minutes; they are reported as
+unfinished searches, not as evidence.
+
+\hypertarget{the-four-pairs-are-empty}{%
+\section{The four pairs are empty}\label{the-four-pairs-are-empty}}
+
+Throughout this section r = 0, L $\in$ \{287 820, 309 960\}, C = L/820 $\in$ \{351, 378\}, and S = \{0, 1, 36, 40,
+41, 45, 56, 80, 81\} is the set of admissible solid parameters. It is the set of x with 0 $\in$ R$_9$(x), where R\_q(x) $\subseteq$ \{0,\ldots,q\} is
+the residue set of the modular equality of Gavrilyuk and Metsch {[}12{]} (C(x,2) + m(m$-$x) $\equiv$ 0 mod q+1 for a
+plane with m lines of the class): R$_9$(x) contains 0 exactly for x = 0, 1, 36, 40, 41, 45, 56, 80, 81, and
+0 $\notin$ R$_9$(x) for x = 26, 30, 32, 37, 46, 50, 52, 82. The solid section of a class of residue 0 with
+parameter x is a class of PG(3,9) with residue x mod 10, so the modular equality alone removes the
+others; Marshall's theorem is not used to form S. A non-trivial class of PG(3,9) has x or 82 $-$ x in
+\{26, 30, 32, 36, 37, 40, 41\} {[}1, \S{}9{]}.
+
+\hypertarget{the-system}{%
+\subsection{The system}\label{the-system}}
+
+We take the system $\Sigma$ of {[}1, \S{}9.1{]} on points, solids and planes --- no line flags --- for q = 9, residue 0
+and the size L, with the admissible solid parameters S, the unknowns n\_k (points by index), N\_x
+(solids by parameter), M\_j (planes by type), a\_\{k,x\}, e\_\{x,j\} and b\_\{k,j\} (the three kinds of incident
+pairs), their moment rows, and the certified per-solid bounds lo\_\{k,x\}N\_x $\le$ a\_\{k,x\} $\le$ hi\_\{k,x\}N\_x of
+{[}1, \S{}9.1{]}. At (0, 287 820) it has 322 unknowns and 429 rows, of which 108 rows are the bound display; with
+the plane profiles of \S{}7.2 it has 1 720 unknowns and 529 rows; the master relaxation of \S{}7.4 adds one
+column per solid type (185 for 287 820, 109 for 309 960) and 52 link rows, giving 1 905 unknowns and
+581 rows. These are not the numbers of the line--flag system of Theorem 5.2 (38 610 unknowns, 34 540
+rows plus the Lemma 9.2 rows); Section 13 keeps the two apart.
+
+\hypertarget{plane-profiles}{%
+\subsection{Plane profiles}\label{plane-profiles}}
+
+\textbf{Lemma 7.1.} For a plane $\pi$ of type j the parameters of the ten solids through $\pi$ sum to
+C + 9j + 9r/10.
+
+\emph{Proof.} $\Sigma$\_\{T$\supset$$\pi$\} x\_T = $\Sigma$\_\{T$\supset$$\pi$\} $\Sigma$\_\{P$\in$T\} c\_P = 10c($\pi$) + (C $-$ c($\pi$)) = C + 9c($\pi$), and c($\pi$) = j + r/10. $\blacksquare$
+
+We keep, for every j, a variable y\_\{j,p\} $\ge$ 0 for each multiset p of ten admissible solid parameters
+with the right sum, and the rows $\Sigma$\_p y\_\{j,p\} = M\_j and $\Sigma$\_p mult\_x(p) y\_\{j,p\} = e\_\{x,j\}. At
+(0, 287 820) there are 1398 such multisets; the count and the rows are re-derived independently in
+Section 13.
+
+\hypertarget{solids-with-indices-1-0-2-only}{%
+\subsection{Solids with indices $-$1, 0, 2 only}\label{solids-with-indices-1-0-2-only}}
+
+\textbf{Lemma 7.2.} Let r = 0 and let T be a solid with parameter x $\in$ \{36, 40, 41, 45\}. Assuming {[}AG39{]}, T
+contains a point of index outside \{$-$1, 0, 2\}.
+
+\emph{Proof.} With c\_k = k/9 the in-solid identities $\Sigma$\_\{P$\in$T\}c\_P = x and 90$\Sigma$\_\{P$\in$T\}c\_P$^{2}$ = 91x $-$ x$^{2}$ determine
+p\_\{$-$1\}, p$_0$, p$_2$; they give p$_0$ = 820 + (1/2)(9x $-$ (9/10)(91x $-$ x$^{2}$)), which is 91 for x $\in$ \{36,45\} and 82 for
+x $\in$ \{40,41\}. A line of T with u points of index 0 and t of index 2 has index sum 3t + u $-$ 10 $\in$ \{0,9\},
+so u $\in$ \{1,4,7,10\}: the index-0 points meet every line. For x $\in$ \{40,41\} this contradicts Bose--Burton
+{[}3{]}; for x $\in$ \{36,45\} they form a plane $\pi$, every line not in $\pi$ has 3t $-$ 9 $\in$ \{0,9\}, so the index-2
+points form a set of type (3,6) in T $\setminus$ $\pi$ $\cong$ AG(3,9), contradicting {[}AG39{]}. $\blacksquare$
+
+\hypertarget{solid-types-and-the-master-relaxation}{%
+\subsection{Solid types and the master relaxation}\label{solid-types-and-the-master-relaxation}}
+
+For x $\in$ X = \{36, 40, 41, 45, 56\} a \textbf{solid type} is an integer vector (p\_k)\_k with
+
+$\Sigma$\_k p\_k = 820, $\Sigma$\_k k p\_k = 9x, $\Sigma$\_k k$^{2}$ p\_k = (9/10)(91x $-$ x$^{2}$), lo\_\{k,x\} $\le$ p\_k $\le$ hi\_\{k,x\},
+
+and, for x $\in$ \{36,40,41,45\}, $\Sigma$\_\{k$\notin$\{$-$1,0,2\}\} p\_k $\ge$ 1 (Lemma 7.2). The three equations hold in every
+solid: with w\_P = k\_P/9 the solid's parameter is $\Sigma$\_\{P$\in$T\}w\_P, the in-solid degree of P is 90w\_P + x,
+and counting ordered pairs of meeting lines of the class inside T (each line of a class of parameter
+x of PG(3,9) meets 10x + 80 others) gives $\Sigma$\_\{P$\in$T\}w\_P$^{2}$ = (91x $-$ x$^{2}$)/90. So the index distribution of
+every solid of parameter x $\in$ X is a solid type, and the numbers $\lambda$\_$\tau$ $\ge$ 0 of solids of type $\tau$ satisfy
+
+a\_\{k,x\} = $\Sigma$\_$\tau$ p\_k($\tau$) $\lambda$\_$\tau$, N\_x = $\Sigma$\_$\tau$ $\lambda$\_$\tau$. (∗)
+
+The \textbf{master relaxation} is $\Sigma$ + the plane profiles + (∗) with $\lambda$ $\ge$ 0 and one column per type $\tau$, the
+columns bounded by 0 $\le$ $\lambda$\_$\tau$ $\le$ 7381.
+
+\textbf{Theorem 7.3.} For L = 287 820 and L = 309 960 the master relaxation is infeasible. Hence PG(4,9)
+has no Cameron--Liebler line class with (r,\textbar L\textbar) = (0, 287 820) or (0, 309 960).
+
+\emph{Proof.} The certificate has four parts.
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  For a finite list T$_0$ of types (185 for L = 287 820, 109 for L = 309 960) the restricted master is
+  infeasible: an exact rational Farkas certificate y exists, and a check in rational arithmetic --- the
+  function of {[}1{]} and a separate re-implementation --- gives LB $-$ UB = 1, where LB = $\Sigma$\_i y\_i$\cdot$(row bound)
+  and UB is the maximum of (A\^{}T y)$\cdot$v over the variable box.
+\item
+  Shift y on the row N\_x = $\Sigma$\_$\tau$ $\lambda$\_$\tau$ by $\delta$\_x = 1/(20$\cdot$7381). This costs at most $\delta$\_x$\cdot$7381 per x; the
+  shifted certificate still has LB $-$ UB = 3/4, checked exactly.
+\item
+  A column $\tau$ $\notin$ T$_0$ enters UB with coefficient $-$$\Sigma$\_k y\_\{k,x\}p\_k($\tau$) $-$ y\_\{N\_x\} $-$ $\delta$\_x. For every x $\in$ X we
+  prove $\Sigma$\_k y\_\{k,x\}p\_k($\tau$) + y\_\{N\_x\} $\ge$ $-$$\delta$\_x for all types: subtract from y\_\{k,x\} the best quadratic
+  $\alpha$ + $\beta$k + $\gamma$k$^{2}$ (this changes no type's value, by the moment equations), round the coefficients down to
+  integers after scaling (valid since p\_k $\ge$ 0) and minimise exactly with an integer solver. New
+  violators found on the way were added to T$_0$ and steps 1--3 repeated. An independent run of the same
+  minimisation in floating point gives the same minima, and a rerun of the whole procedure from an
+  empty list of types certifies again.
+\item
+  The pricing claim of step 3 is also proved without a solver, by an exact branch and bound in
+  rational arithmetic: the bound at a node is the exact minimum of the linear relaxation (real p\_k in
+  the node's box, the three moment equations, and $\Sigma$\_\{k$\notin$\{$-$1,0,2\}\} p\_k $\ge$ 1), computed by enumerating all
+  basic solutions with rational arithmetic; branching is on a fractional coordinate of a minimising
+  vertex. The relaxation alone suffices for most x; integrality is needed for x = 36 and 56 at
+  L = 287 820 (145 and 39 nodes) and for x = 45 and 56 at L = 309 960 (95 and 7 nodes); about a minute
+  in total. No listed type had to be excluded.
+\end{enumerate}
+
+So every column has non-positive coefficient or lies in T$_0$, the certificate holds for the full
+master, and the master is infeasible. $\blacksquare$
+
+With step 4 the verification uses no floating point and no external solver: only the construction of
+the master and rational arithmetic. The certificates (types, y as exact fractions, $\delta$) are
+\texttt{cert\_dw\_0\_287820.json} and \texttt{cert\_dw\_0\_309960.json}; a checker rebuilds the master from {[}1{]}'s code,
+verifies the shifted Farkas inequality exactly and re-runs the pricing. The branch and bound of step 4
+is the proof of the pricing; the integer solver of step 3 and its floating-point cross-check are how
+the multipliers and T$_0$ were found and are not part of the verification.
+
+\hypertarget{what-the-certificate-needs}{%
+\subsection{What the certificate needs}\label{what-the-certificate-needs}}
+
+Ablations with the floating-point column generation (phase-one value at convergence):
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ingredients
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+L = 287 820
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+L = 309 960
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+$\Sigma$ + profiles + types (as in Theorem 7.3) & 0.0011 & 0.0021 \\
+same + the ternary blocking row of Lemma 12.1(b) per solid & 0.063 & 0.032 \\
+without the plane profiles & 5$\cdot$10$^{-12}$ & --- \\
+without Lemma 7.2 for x $\in$ \{36,45\} (i.e.~without {[}AG39{]}) & 2$\cdot$10$^{-10}$ & 6$\cdot$10$^{-11}$ \\
+without Lemma 7.2 at all & 2$\cdot$10$^{-11}$ & $-$1$\cdot$10$^{-12}$ \\
+without the per-solid bounds & 2$\cdot$10$^{-4}$ & 1$\cdot$10$^{-11}$ \\
+\end{longtable}}
+
+These are floating-point diagnostics, not proofs: a phase-one value near zero means only that the
+floating-point procedure did not converge to a certificate. What they show is which ingredients the
+\emph{documented} proof uses. The exact certificates were produced for the first line, whose ingredients
+are {[}1{]} (system, admissible parameters of PG(3,9), per-solid bounds), Lemma 7.1 and Lemma 7.2
+(Bose--Burton and {[}AG39{]}); the rows of Lemma 12.1 are not among them, and neither are Marshall's rows
+nor the point-star or mod-3 rows. That the same procedure, run with Lemma 7.2 removed, stops at a
+restricted master that its exact solver finds feasible is a negative control on the procedure: it
+produces no certificate when the {[}AG39{]} input is removed, so the difference the certificate records is
+that input. It is not a proof that the relaxation without Lemma 7.2 is feasible --- the two sizes were
+not decided exactly --- and the paper does not claim that.
+
+\hypertarget{the-system-is-not-empty-by-construction}{%
+\subsection{The system is not empty by construction}\label{the-system-is-not-empty-by-construction}}
+
+The trivial classes of PG(4,9) sit in the system. Star(P) has L = 820, P of index 9, the 820 solids
+through P of parameter 1, a plane through P of type j = 1 with profile 1$^{10}$, and a plane not through P
+of type 0 with profile 1 0$^{9}$; the complement of Line(H) has L = 597 780, index 0 on H and 1 elsewhere,
+H of parameter 0, the other solids of parameter 81, the planes of H of type 0 and the others of type
+9. Both satisfy all 529 rows of $\Sigma$ with the bounds and the plane profiles exactly, by evaluation in
+rational arithmetic (Section 13). This is the positive control: the system excludes the two pairs by
+arithmetic, not by having no solutions at all.
+
+\hypertarget{assuming-marshall-pgn9-n-4-is-trivial}{%
+\section{Assuming Marshall: PG(n,9), n $\ge$ 4, is trivial}\label{assuming-marshall-pgn9-n-4-is-trivial}}
+
+\textbf{Lemma 8.1.} Assume Marshall's theorem {[}16{]}. If A$_9$ does not contain both 36 and 37, then every
+Cameron--Liebler line class of PG(n,9), n $\ge$ 4, is trivial.
+
+\emph{Proof.} This is {[}1, Theorem F{]} together with its residue analysis: for the two possible sets A =
+\{26,30,32,36\} and A = \{26,30,32,37\}, the residues other than 0, 1, 5, 6 are impossible, r $\in$ \{5,6\} is
+refuted by the sieve and the certificates, and r $\in$ \{0,1\} has no non-negative real solution for the
+surviving pairs; see {[}1, \S{}9.2--9.3{]}. $\blacksquare$
+
+\textbf{Theorem 8.2.} Assume Marshall's theorem {[}16{]}. Then every Cameron--Liebler line class of PG(n,9),
+n $\ge$ 4, is trivial; every Boolean degree-one function on the Grassmann graph of k-spaces of PG(n',9),
+n' $\ge$ 5, 2 $\le$ k $\le$ n'$-$2, is trivial; and every Cameron--Liebler line class of AG(n,9) is empty, the set
+of lines through a point, its complement, or the set of all lines.
+
+\emph{Proof.} If A$_9$ does not contain both 36 and 37, Lemma 8.1 applies. If it does, {[}1, Remark 9.1(2){]}
+leaves exactly the pairs (0,287 820), (0,309 960), (1,295 282) and (1,317 422); Theorem 7.3 excludes
+the first two, and the last two are their complements (Lemma 2.3(b), with \textbar L\textbar{} = 605 242 $-$ L). In both
+cases every class of PG(n,9), n $\ge$ 4, is trivial, and the two further statements are derived from that
+in {[}1, Theorem F{]} (Filmus's propagation and the affine dictionary of {[}8{]}). $\blacksquare$
+
+\textbf{Remark 8.3.} The notes' Section 1 gives an independent route to a part of this, using Marshall
+alone: if a set of type (3,6) existed in AG(n,9), n $\ge$ 4, the 6-secant directions at an affine point
+outside it would form a set of type (2,5) in PG(n$-$1,9), which does not exist; hence AG(n,9) has no
+such set without {[}AG39{]}. That route does not touch the four pairs --- it produces no class at them ---
+and it is recorded as an independent check of Corollary 6.2's hypothesis, not used in Theorem 8.2.
+
+\textbf{Remark 8.4.} Theorem 8.2 removes the condition on 36 and 37 from {[}1, Theorem F{]} and leaves the
+Marshall hypothesis. Without Marshall, {[}1{]} still leaves the possibility that PG(3,9) has a class of
+parameter 32 (or 50); whether it does is open.
+
+\hypertarget{classes-of-pg39-invariant-under-a-cyclic-group}{%
+\section{Classes of PG(3,9) invariant under a cyclic group}\label{classes-of-pg39-invariant-under-a-cyclic-group}}
+
+Let G = $\langle$g$\rangle$ be a cyclic group of collineations of PG(3,9). By Lemma 2.1 the weights of a
+G-invariant class are G-invariant, so they are constant on point orbits, and the class is a union of
+line orbits. With u\_i the degree on the i-th point orbit and s\_j $\in$ \{0,1\} for the j-th line orbit, the
+class exists if and only if the integer system
+
+u\_i $\equiv$ $\nu$ (mod 10), 0 $\le$ u\_i $\le$ 91,
+$\Sigma$\_i B\_\{ij\}(u\_i $-$ x) = 90 s\_j for every line orbit j,
+$\Sigma$\_j \textbar O\_j\textbar{} s\_j = 91x
+
+is solvable, where B\_\{ij\} is the number of points of the i-th orbit on a line of the j-th orbit. We
+used two families of groups: the subgroups of order at least 4 of a Singer cycle of PG(3,9) (order
+820), and the subgroups of order at least 13 of the group v $\mapsto$ $\omega$v, $\omega$ a primitive element of GF(729),
+acting on AG(3,9) and fixing $\pi$$\infty$ (order 728); for each parameter x both admissible residues $\nu$ were
+run. Every solution returned is checked directly from the definition. As controls, the searches find
+the known classes with x = 40 {[}19, 11{]} and x = 41 {[}4{]}. The models solved with a mixed-integer solver
+give the same answer for every Singer subgroup and for the multiplicative subgroups of order at least
+52; for the orders 28, 26, 14 and 13 the solver reached its time limit. A third check uses no solver:
+a short exhaustive enumeration of the same integer system, assigning the orbit values one at a time
+and pruning by the possible range of each line-orbit sum and by the size condition, finishes in
+seconds for 11 of the 21 groups and reproduces the table there, including the control solutions; for
+the larger orbit systems it did not finish within 4 minutes (Section 13 records this as a search, not
+a proof).
+
+{\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\caption{Cyclic groups of PG(3,9): orbit counts and outcome for the parameters x $\in$ \{26,30,32,36,37\} and
+x = 40, 41. ``none'' means the integer system is infeasible. No group tested admits a class with
+parameter 26, 30, 32, 36 or 37. Four entries (mult.26, Singer164, Singer205 and one residue of
+mult.56) rest on one solver; the headline does not use this table.}\tabularnewline
+\toprule\noalign{}
+group & order & point orbits & line orbits & outcome \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+group & order & point orbits & line orbits & outcome \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+mult.1 & 728 & 3 & 12 & none \\
+mult.2 & 364 & 4 & 22 & none \\
+mult.4 & 182 & 6 & 42 & x = 40, 41 found \\
+mult.7 & 104 & 15 & 84 & none \\
+mult.8 & 91 & 10 & 82 & x = 40, 41 found \\
+mult.13 & 56 & 27 & 156 & none \\
+mult.14 & 52 & 22 & 154 & none \\
+mult.26 & 28 & 40 & 286 & none \\
+mult.28 & 26 & 36 & 294 & x = 40, 41 found \\
+mult.52 & 14 & 66 & 546 & x = 40, 41 found \\
+mult.56 & 13 & 64 & 574 & x = 40, 41 found \\
+Singer1 & 820 & 1 & 10 & none \\
+Singer2 & 410 & 2 & 20 & none \\
+Singer4 & 205 & 4 & 38 & none \\
+Singer5 & 164 & 5 & 46 & none \\
+Singer10 & 82 & 10 & 92 & none \\
+Singer20 & 41 & 20 & 182 & x = 41 found \\
+Singer41 & 20 & 41 & 410 & none \\
+Singer82 & 10 & 82 & 820 & none \\
+Singer164 & 5 & 164 & 1 558 & none \\
+Singer205 & 4 & 205 & 1 886 & none \\
+\end{longtable}}
+
+\hypertarget{what-remains-open-aux2089}{%
+\section{What remains open: A$_9$}\label{what-remains-open-aux2089}}
+
+\textbf{Problem 10.1.} Does PG(3,9) have a Cameron--Liebler line class with parameter 36? Does it have one with parameter 37?
+
+A positive answer gives the last non-trivial line classes of PG(3,9) and completes the q = 9 case
+apart from Marshall; a negative answer completes it outright. The two questions are not equivalent: a class with parameter 36 that has a plane without class
+lines gives, on adding Line(H), one with parameter 37 (Lemma 2.3), and a class with parameter 37 that
+contains all lines of a plane gives one with parameter 36; but a class with parameter 36 need not have
+such a plane, and nothing here decides whether all of them do. By Theorem 1 and Corollary 3 a set of
+type (3,6) in AG(3,9) would produce both; by {[}AG39{]} there is no such set, so no answer to Problem 10.1
+comes from the affine side.
+
+This is the same question that the author's earlier draft put as four separate problems; in this paper
+it is one problem, because the first two of them are answered ({[}AG39{]} and Theorem 7.3) and the last two
+are the two halves of 10.1.
+
+\hypertarget{appendix-a-the-twelve-prime-order-classes-of-aux3b3l39}{%
+\section{Appendix A: the twelve prime-order classes of A$\Gamma$L(3,9)}\label{appendix-a-the-twelve-prime-order-classes-of-aux3b3l39}}
+
+Every non-trivial group of collineations of AG(3,9) contains an element of prime order, so a set with
+non-trivial stabiliser has one whose order is prime. The collineation group is A$\Gamma$L(3,9); write its
+elements as g(v) = Av\^{}$\sigma$ + b with A $\in$ GL(3,9), $\sigma$ $\in$ Aut(GF(9)) = \{1, a $\mapsto$ a$^{3}$\} and b $\in$ GF(9)$^{3}$.
+
+\textbf{Lemma 11.1.} Every subgroup of prime order of A$\Gamma$L(3,9) is conjugate to the group generated by one
+of the twelve maps of Table 2.
+
+\emph{Proof.} \textbar A$\Gamma$L(3,9)\textbar{} = 2$\cdot$9$^{3}$$\cdot$\textbar GL(3,9)\textbar{} and \textbar GL(3,9)\textbar{} = 728$\cdot$720$\cdot$648 = 2$^{10}$$\cdot$3$^{6}$$\cdot$5$\cdot$7$\cdot$13, so the primes are
+2, 3, 5, 7, 13, and for p $\in$ \{5,7,13\} the Sylow p-subgroups have order p and are conjugate. Let g have
+order 2: since 2 is prime to the characteristic, the midpoint (v+g(v))/2 is fixed, so after a
+translation g(v) = Av\^{}$\sigma$. If $\sigma$ = 1 then A$^{2}$ = I and A is conjugate to diag(±1,±1,±1): three classes,
+by the dimension of the ($-$1)-eigenspace. If $\sigma$ $\ne$ 1 then AA\^{}$\sigma$ = I, so A = C(C\^{}$\sigma$)$^{-1}$ for some C (Hilbert's
+Theorem 90 for GL$_3$), and conjugating by v $\mapsto$ Cv turns g into v $\mapsto$ v\^{}$\sigma$. Let g have order 3: then
+g $\in$ AGL(3,9), A$^{3}$ = I, so N = A$-$I satisfies N$^{3}$ = 0, and A is I, a transvection or a regular unipotent
+element. If A = I, g is a translation and GL(3,9) is transitive on non-zero vectors. If A = J$_3$ is
+regular unipotent, g$^{3}$(v) = v + N$^{2}$b, so g has order 3 only if b $\in$ ker N$^{2}$ = Im N, and then g has a
+fixed point and is conjugate to v $\mapsto$ J$_3$v. If A is a transvection we may take Nv = v$_3$e$_1$; conjugating by
+translations changes b by Im N = $\langle$e$_1$$\rangle$, and the centraliser of N acts on b + $\langle$e$_1$$\rangle$ with orbits \{0\},
+\{b$_3$ = 0 $\ne$ b$_2$\} and \{b$_3$ $\ne$ 0\}, which gives the remaining classes. $\blacksquare$
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Representatives of the subgroups of prime order of A$\Gamma$L(3,9) and the outcome of the search for
+invariant sets of type (3,6); m is a primitive element of GF(729) acting on GF(9)$^{3}$ and B $\in$ GL(2,9)
+has order 5.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+generator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fixed points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+orbits on points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+orbits on lines
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+generator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fixed points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+orbits on points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+orbits on lines
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & v $\mapsto$ $-$v & 1 & 365 & 3 731 & none: point reflection on the planes through 0 \\
+2 & diag($-$1,$-$1,1) & 9 & 369 & 3 731 & none: point reflection on the planes v$_3$ = c \\
+2 & diag($-$1,1,1) & 81 & 405 & 3 771 & none: reflection on the planes containing e$_1$ \\
+2 & v $\mapsto$ v$^{3}$ (Baer) & 27 & 378 & 3 744 & none: the 13 planes over GF(3) through 0 \\
+3 & v $\mapsto$ v + e$_1$ & 0 & 243 & 2 511 & none: translation on the planes containing e$_1$ \\
+3 & v $\mapsto$ v + v$_3$e$_1$ & 81 & 297 & 2 565 & none: translation on the planes v$_3$ = c $\ne$ 0 \\
+3 & v $\mapsto$ v + v$_3$e$_1$ + e$_2$ & 0 & 243 & 2 511 & none: translation on the planes v$_3$ = c \\
+3 & v $\mapsto$ v + v$_3$e$_1$ + e$_3$ & 0 & 243 & 2 457 & none: translation on the quotient by e$_1$ \\
+3 & v $\mapsto$ J$_3$v & 9 & 249 & 2 463 & none: transvection on the quotient by e$_1$ \\
+5 & B $\oplus$ 1 & 9 & 153 & 1 475 & none: B on the planes v$_3$ = c \\
+7 & v $\mapsto$ m$_1$$_0$$_4$v & 1 & 105 & 1 053 & none (two solvers) \\
+13 & v $\mapsto$ m$_5$$_6$v & 1 & 57 & 567 & none (two solvers) \\
+\end{longtable}}
+
+\textbf{Theorem 11.2.} A set of type (3,6) in AG(3,9), if one exists, is fixed by no non-trivial
+collineation of AG(3,9).
+
+\emph{Proof.} By Lemma 11.1 a non-trivial stabiliser contains a conjugate of one of the twelve maps, and
+none of the twelve fixes such a set. Nine classes are excluded locally: a fixed plane or a fixed
+direction carries an invariant planar set, and the planar sets of type (3,6) of AG(2,9) admit no
+symmetry of the five kinds that occur there (Lemma 11.3); the Baer involution is excluded by a join
+over the 13 planes defined over GF(3) through a fixed point; orders 7 and 13 by two solvers each. $\blacksquare$
+
+\emph{This theorem is a corollary of {[}AG39{]}: the computation of {[}AG39{]} is unrestricted, so no set exists
+and every statement about its stabiliser is vacuous. The catalogue is kept because it classifies the
+prime-order subgroups of A$\Gamma$L(3,9) and shows that no symmetry-restricted search could have decided
+the question; the paper claims no priority for it.}
+
+\textbf{Lemma 11.3.} No set of type (3,6) in AG(2,9) is invariant under a point reflection v $\mapsto$ $-$v, a
+reflection (x,y) $\mapsto$ ($-$x,y), a translation, a transvection (x,y) $\mapsto$ (x+y,y), or a linear map of order
+5. The invariant sets under the Baer involution (x,y) $\mapsto$ (x$^{3}$,y$^{3}$) number 432 + 432 (sizes 36 and 45),
+and under (x,y) $\mapsto$ (x+y,y+1) they number 108 + 108.
+
+\emph{Proof.} For a point reflection there is a hand proof: the ten lines through the centre f are
+invariant and the other points on them come in pairs, so all of them meet Y in an odd number of
+points (if f $\in$ Y) or all in an even number (if f $\notin$ Y); then \textbar Y\textbar{} = 1 + 10$\cdot$2 = 21 or \textbar Y\textbar{} = 10$\cdot$6 = 60, and
+neither is 36 or 45. The other statements are exhaustive computations over the orbits of the map on
+the 81 points, done twice, by CP-SAT with all solutions enumerated and by a separate depth-first
+enumerator in C; the counts agree. $\blacksquare$
+
+The two planar (3,6)-sets of AG(2,9) are Penttila and Royle's {[}18{]}, with automorphism groups of
+orders 2 and 3; Lemma 11.3 is a finite check on that list and a recomputation, not a new
+classification. Finally, the planar statement of the earlier draft reads as a positive result: the planar
+(3,6)-sets of AG(2,9) have automorphism groups of orders 2 and 3, which is an independent check of
+{[}18{]}'s two classes.
+
+\hypertarget{appendix-b-sets-meeting-every-line-in-1-mod-3-points}{%
+\section{Appendix B: sets meeting every line in 1 (mod 3) points}\label{appendix-b-sets-meeting-every-line-in-1-mod-3-points}}
+
+This appendix records the solid-level analysis of the notes that is not needed for Theorem 7.3. It is
+kept because the lemmas are proved and because they show where the solid types of a class at the
+four pairs have to sit.
+
+\textbf{Lemma 12.1.} (a) A set of PG(2,9) meeting every line in 1 (mod 3) points has 10, 13, 91 or between
+28 and 67 points. (b) A set Z of PG(3,9) meeting every line in 1 (mod 3) points has \textbar Z\textbar{} = 91 + 3t
+with t $\in$ \{0,9\} $\cup$ {[}51,181{]}, or Z = PG(3,9); for t = 0 it is a plane and for t = 9 a Baer cone.
+
+\emph{Proof.} (a) Write \textbar Z$\cap$$\ell$\textbar{} = 1 + 3u\_$\ell$ and \textbar Z\textbar{} = 10 + 3t. Counting incidences and pairs gives
+$\Sigma$ u\_$\ell$ = 3 + 10t and $\Sigma$ u\_$\ell$$^{2}$ = 9 + 3t + t$^{2}$, so $\Sigma$\_$\ell$ u\_$\ell$(u\_$\ell$$-$1) = (t$-$1)(t$-$6) $\ge$ 0: t $\notin$ {[}2,5{]}. The
+complement Z$'$ meets every line in 0 (mod 3) points; if Z$'$ $\ne$ $\varnothing$ the ten lines through a point of Z$'$
+give \textbar Z$'$\textbar{} $\ge$ 21, with equality only for a maximal arc of degree 3, which does not exist {[}22{]}; and
+\textbar Z$'$\textbar{} $\equiv$ 0 (mod 3) since 91 $\equiv$ 1 and \textbar Z\textbar{} $\equiv$ 1 (mod 3), so \textbar Z$'$\textbar{} $\ge$ 24 and \textbar Z\textbar{} $\le$ 67. So \textbar Z\textbar{} $\le$ 67 or \textbar Z\textbar{} = 91. (b) The same count in PG(3,9) gives $\Sigma$\_$\ell$ u\_$\ell$(u\_$\ell$$-$1) = t$^{2}$ $-$ 61t + 546, negative
+for 11 $\le$ t $\le$ 50. A set containing a plane $\pi$ and a point R $\notin$ $\pi$ has at least 91 + 1 + 2$\cdot$91 points, so for
+1 $\le$ t $\le$ 10 Z contains no plane and by the blocking-set bounds of Beutelspacher and Heim {[}23{]} t $\ge$ 9 (Beutelspacher's bound alone gives
+t $\ge$ 6; the values 6, 7, 8 are excluded by Heim's characterisation of non-planar blockers), with a Baer
+cone for t = 9. Let t = 10 and P $\notin$ Z. The 91 lines through P carry weights u\_$\ell$ $\in$ \{0,1,2,3\} summing to 10, and a plane
+$\sigma$ containing P meets Z in 10 + 3$\Sigma$\_\{$\ell$$\subset$$\sigma$, P$\in$$\ell$\}u\_$\ell$ points, so by (a) every line of the quotient plane at P has
+weight 0, 1 or at least 6. A quotient point of weight w $\ge$ 2 would force all ten lines through it to
+weight $\ge$ 6, i.e.~9w + 10 $\ge$ 60; so all weights are 0 or 1, and at a point of weight 1 the excesses of
+the ten lines through it are 0 or at least 5 and sum to 9, so one line carries all the weight. Thus
+every P $\notin$ Z lies in exactly one plane meeting Z in 40 points, and such a plane has 51 points outside Z;
+51 would divide \textbar PG(3,9) $\setminus$ Z\textbar{} = 699, which is false. A non-empty complement has at least 183 points, and
+183 only for a set of type (0,3), whose plane sections would be maximal arcs. $\blacksquare$
+
+\textbf{Lemma 12.2.} Let r = 0, x $\in$ \{36,45\}, and let T be a solid of PG(4,9) with parameter x whose indices
+lie in \{$-$1,0,2,3\}. Then T has at least 10 points of index 3.
+
+\emph{Proof.} The moments give p$_3$ = t and p$_0$ = 91 + 2t, and the 91 + 3t points Z of index 0 or 3 meet every
+line in 1, 4, 7 or 10 points. By Lemma 7.2 t $\ne$ 0, and by the ternary blocking lemma t $\notin$ {[}1,8{]}; for
+t = 9 the set Z has 118 points, contains no plane, and is a Baer cone with vertex V over a Baer
+subplane, and nine points of index 3 lie three apiece on three cone lines, whose base points form a set M of three points in the Baer subplane $\beta$ $\cong$ PG(2,3); the plane count of the notes then forces M to meet every line of $\beta$, which three points cannot do. $\blacksquare$
+
+Lemma 12.1 is presumably close to known results on small blocking sets meeting every line in 1 (mod
+p) points (Sziklai, Szőnyi, Weiner); we have not found the statement in the literature and claim no
+priority. It is not used in Theorem 7.3.
+
+\hypertarget{verification}{%
+\section{Verification}\label{verification}}
+
+The numbers of this paper were produced by the following runs, on the author's second machine (a
+32-core Linux host), from a \textbf{fresh copy} of the two archives, whose 232 recorded file hashes all
+verify. The certificate files are pinned at sha256 \texttt{875a4856\allowbreak 1d3d5dfa\allowbreak 9336cea6\allowbreak df22a60a\allowbreak 77389225\allowbreak 26e234d8\allowbreak a985c07e\allowbreak 4d38f7b4}
+(287 820) and \texttt{fe101c1b\allowbreak b5969ec6\allowbreak 2efd8d82\allowbreak 9f0df113\allowbreak 2310fe11\allowbreak f41eeed5\allowbreak 202557a1\allowbreak 4f4635c1} (309 960). The
+certificates, the checker, the independent master (\texttt{indep\_master.py}, \texttt{indep\_check.py}) and the run
+logs are in the deposit that accompanies this paper; its manifest lists a sha256 for every file.
+
+\textbf{Theorem 7.3.} A stand-alone checker rebuilds the master from {[}1{]}'s code, verifies the shifted
+Farkas inequality in exact rational arithmetic and re-runs the pricing: both pairs are certified
+infeasible, with LB $-$ UB = 3/4 in each. The pricing step is then proved again with no solver at all,
+by the exact branch and bound of Theorem 7.3(4): 145 and 39 nodes at 287 820 (x = 36, 56), 1 node at
+x = 40, 41, 45; 95 and 7 nodes at 309 960 (x = 45, 56), 1 node otherwise; about 70 seconds in total.
+A second, separate implementation of the Farkas inequality gives the same 3/4. The positive control
+holds: Star(P) and the complement of Line(H) satisfy all 529 rows of the system, the bounds and the
+plane profiles exactly.
+
+The master itself was re-implemented for this version, from the definitions of {[}1, \S{}2, Definition 3.4,
+Lemmas 3.1--3.3, Table 1{]} and the notes' Lemma 2.1 and \S{}5.1, by a program that shares no code with
+{[}1{]}'s builder: the two systems are \textbf{identical as sets of rows} --- 581 rows at (0, 287 820) and 581 at
+(0, 309 960), including 108 bound rows and 1 398 profile columns, with zero row differences --- and the
+same stored multipliers give the same LB $-$ UB = 3/4 on the re-implemented system. The per-solid bounds
+are the published certified ones, not re-derived here.
+
+\textbf{Theorem 6.1.} The four stored forcing certificates were re-checked from their multipliers with no
+solver: exact bounds 3.064 249$\cdot$10$^{-6}$, 4.569 264$\cdot$10$^{-6}$, 1.772 720$\cdot$10$^{-4}$ and 4.895 332$\cdot$10$^{-7}$ on
+$\Sigma$\_\{k$\notin$\{$-$1,k\_H,2\}\} n\_k at the four pairs, each below 1; the negative controls reproduce 4 172 846.487
+and 27 122 470.675 without the exclusion and 2 155 974.901 with only N$_4$$_0$ = 0. The four certificates
+stored against the supplement's own builder were generated when that builder carried 108 more rows;
+at the published {[}1{]} builder they no longer match, so they were regenerated (exact bounds 3.7$\cdot$10$^{-6}$,
+4.7$\cdot$10$^{-5}$, 1.9$\cdot$10$^{-4}$, 1.2$\cdot$10$^{-3}$) and the conclusion is unchanged.
+
+\textbf{Theorem 5.2.} The 62 counts of Proposition 5.1 were evaluated in exact arithmetic on two
+implementations of the line--flag system, at all four pairs, and no row and no bound is violated; the
+controls A = \{26,30,36\} and \{26,30,37\} are not solutions. The counts of the system are 38 610
+unknowns with 34 540 rows (34 571 with the 31 Lemma 9.2 rows \texttt{eval\_theirs.py} adds; 34 679 with the
+108 Lemma 9.2(c) pair rows, which is the draft's printed number) on the supplement builder, and
+37 974 unknowns with 35 178 rows on the independent one.
+
+\textbf{Not verified here.} The generation of the certificates (the machine has no exact simplex; the
+regeneration logs are read, the stored certificates are checked); the per-solid bound certificates of
+1. for q = 9, taken from its deposit; the hand reduction from a set of type (2,5) to {[}1{]}'s case list
+and the reading of its 1 414 formulas (re-run in {[}AG39{]}'s companion, cited here); and the Theorem 11.2
+searches, whose two-method confirmations are read off the draft's logs and which the paper does not
+rely on. The cyclic table of Section 9 is a search: four of its entries rest on one solver, and no
+statement of this paper depends on it.
+
+\textbf{Collections.} No Lean file is written for this paper. The arithmetic core of the notes
+(\texttt{Problem92.\allowbreak lean}: the profile sum, the solid second moment, the planar counts and the t = 10
+contradiction) compiles with Lean 4.25 and Mathlib and is the author's; the arithmetic core of
+{[}AG39{]} is formalised and pinned there. Every numbered statement of this paper is a geometric or
+combinatorial statement about line classes, and none is stated in Lean; the two Lean developments
+check arithmetic used in the proofs of Lemma 7.2, Lemma 7.3 and Theorem 11.2, not those statements
+themselves.
+
+\hypertarget{prior-art-and-limitations}{%
+\section{Prior art and limitations}\label{prior-art-and-limitations}}
+
+The affine dictionary of Theorem 1 is the affine form of Ihringer's device {[}15, \S{}4{]}, and its
+first half is not new; the converse (b) is two lines from Lemma 2.1 and we have not found it printed.
+The types and sizes of Theorem 2 are Tallini Scafati's {[}21{]}, quoted through Durante {[}10{]}; the
+parameter formula is arithmetic on them. The quotient construction of Theorem 2 we have not found in
+the literature --- Tallini Scafati's own papers were not obtainable here, and a referee may trace it
+there. Theorem 11.2 is a corollary of {[}AG39{]} and is claimed as nothing more; the planar catalogue of
+Lemma 11.3 is Penttila and Royle's {[}18{]}. Lemma 12.1 is adjacent to the Sziklai--Szőnyi--Weiner
+literature on mod-p blocking sets, which we searched by title and abstract only.
+
+The main theorem is new as far as our searches go: {[}1, Remark 9.1(2){]} leaves exactly these four
+pairs open, Marshall's theorem is about PG(3,9), and the note that they are open is the author's own.
+The proofs are computer-assisted, and the division of labour is stated in Section 13: the master, the
+Farkas inequality and the pricing are exact and were independently rebuilt; the input bounds and the
+generation of the multipliers are not; and the Marshall hypothesis is not proved here.
+
+Two limitations of the result itself. Theorem 8.2 is conditional on Marshall's computation, which
+has been re-run but not refereed, and on the hand reduction in {[}16{]} and {[}1{]}. And it says nothing
+about A$_9$: whether PG(3,9) has a class with parameter 36 or 37 is exactly the question that remains,
+and it is a finite but large search, not a corollary of anything here.
+
+\hypertarget{acknowledgements-and-use-of-ai}{%
+\section{Acknowledgements and use of AI}\label{acknowledgements-and-use-of-ai}}
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking
+scripts, to run the prior-art searches, the numerical checks and the verification battery, and to
+draft this paper. The research idea, the choice of problem and the direction of the work were the
+author's, and the assistant worked under the author's direction throughout. The author reviewed the
+paper, checked each numbered statement against its informal counterpart by hand, and takes
+responsibility for all content. Every formalised statement is checked by the Lean kernel; where a
+numbered result has no Lean formalisation, the paper says so in its verification section.
+
+In this paper every numbered result is of that second kind: none is stated in Lean. The Lean
+developments cited check arithmetic inside the proofs of Lemmas 7.2, 11.3 and 12.2 and the arithmetic core of {[}AG39{]}; Section 13 says which statements rest on the prose and on the computations
+recorded there.
+
+\hypertarget{references}{%
+\clearpage
+\section*{References}
+\small\label{references}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  J. Bald, \emph{Cameron--Liebler line classes of PG(n,7) and PG(n,8): exact certificates and a Lean 4
+  arithmetic core}, preprint, 2026, December version (deposit \texttt{f962d9ef}), doi:10.5281/zenodo.24984961.
+\item
+  J. Bald, \emph{Cameron--Liebler line classes with parameter (q$^{2}$$-$1)/2 for every q $\equiv$ 1 (mod 4), and affine
+  two-intersection sets in AG(2, p\^{}\{2e\})}, Zenodo preprint, 2026.
+\item
+  R. C. Bose, R. C. Burton, \emph{A characterization of flat spaces in a finite geometry and the
+  uniqueness of the Hamming and the MacDonald codes}, J. Combin. Theory 1 (1966) 96--104.
+\item
+  A. A. Bruen, K. Drudge, \emph{The construction of Cameron--Liebler line classes in PG(3,q)}, Finite
+  Fields Appl. 5 (1999) 35--45.
+\item
+  P. J. Cameron, R. A. Liebler, \emph{Tactical decompositions and orbits of projective groups}, Linear
+  Algebra Appl. 46 (1982) 91--102.
+\item
+  A. Cossidente, F. Pavese, \emph{New Cameron--Liebler line classes with parameter (q$^{2}$+1)/2}, J.
+  Algebraic Combin. 49 (2019) 193--208.
+\item
+  J. De Beule, J. Demeyer, K. Metsch, M. Rodgers, \emph{A new family of tight sets in Q$^{+}$(5,q)}, Des.
+  Codes Cryptogr. 78 (2016) 655--678.
+\item
+  J. D'haeseleer, F. Ihringer, J. Mannaert, L. Storme, \emph{Cameron--Liebler k-sets in AG(n,q)},
+  Electron. J. Combin. 28(4) (2021) \#P4.11.
+\item
+  J. D'haeseleer, J. Mannaert, L. Storme, A. Švob, \emph{Cameron--Liebler line classes in AG(3,q)},
+  Finite Fields Appl. 67 (2020) 101706.
+\item
+  N. Durante, \emph{On sets with few intersection numbers in finite projective and affine spaces},
+  Electron. J. Combin. 21(4) (2014) \#P4.13.
+\item
+  T. Feng, K. Momihara, Q. Xiang, \emph{Cameron--Liebler line classes with parameter x = (q$^{2}$$-$1)/2}, J.
+  Combin. Theory Ser. A 134 (2015) 1--19.
+\item
+  A. L. Gavrilyuk, K. Metsch, \emph{A modular equality for Cameron--Liebler line classes}, J. Combin.
+  Theory Ser. A 127 (2014) 156--168.
+\item
+  A. L. Gavrilyuk, I. Matkin, \emph{Cameron--Liebler line classes in PG(3,5)}, J. Combin. Des. 26 (2018)
+  97--111.
+\item
+  A. L. Gavrilyuk, I. Matkin, T. Penttila, \emph{Derivation of Cameron--Liebler line classes}, Des. Codes
+  Cryptogr. 86 (2018) 231--236.
+\item
+  F. Ihringer, \emph{The classification of Boolean degree 1 functions in high-dimensional finite vector
+  spaces}, arXiv:2312.03975 (version of May 2024).
+\item
+  L. Marshall, \emph{No set of type (2,5) in PG(3,9)}, Zenodo, doi:10.5281/zenodo.24903085 (2026), not
+  peer reviewed.
+\item
+  T. Penttila, \emph{Cameron--Liebler line classes in PG(3,q)}, Geom. Dedicata 37 (1991) 245--252.
+\item
+  T. Penttila, G. F. Royle, \emph{Sets of type (m,n) in the affine and projective planes of order nine},
+  Des. Codes Cryptogr. 6 (1995) 229--245.
+\item
+  M. Rodgers, \emph{Cameron--Liebler line classes}, Des. Codes Cryptogr. 68 (2013) 33--37.
+\item
+  M. Tallini Scafati, \emph{On k-sets of kind (m,n) of a finite projective or affine space}, Ann.
+  Discrete Math. 14 (1982) 39--56.
+\item
+  M. Tallini Scafati, \emph{I k-insiemi di tipo (m,n) di uno spazio affine A\_\{r,q\}}, Rend. Mat. (7) 1
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1980}
+\tightlist
+\item
+  63--80.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{21}
+\item
+  S. Ball, A. Blokhuis, F. Mazzocca, \emph{Maximal arcs in Desarguesian planes of odd order do not
+  exist}, Combinatorica 17 (1997) 31--41.
+\item
+  A. Beutelspacher, \emph{Blocking sets and partial spreads in finite projective spaces}, Geom.
+  Dedicata 9 (1980) 425--449; U. Heim, \emph{Proper blocking sets in projective spaces}, Discrete Math. 174
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1996}
+\tightlist
+\item
+  167--176.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{23}
+\item
+  J. Bald, \emph{There is no set of type (3,6) in AG(3,9)}, preprint, 2026, repo
+  \texttt{jpbald93/\allowbreak ag39-type36-lean}, release of 11 December 2026 {[}AG39{]}.
+\item
+  P. Sziklai, T. Szőnyi, Zs. Weiner, \emph{On small blocking sets and their linearity}, J. Combin.
+  Theory Ser. A 115 (2008) 1167--1182.
+\end{enumerate}
+
+\end{document}
