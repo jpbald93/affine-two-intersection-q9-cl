@@ -82,7 +82,7 @@ with x = $\sum_P$ $c_P$, |L| = $x\theta_{r-1}$, $u_P$ = ($\theta_{r-1}$−1)$c_P
 *Proof.* The first statement is the definition. Let N be the point–line incidence matrix; then
 $N^TN$ = ($\theta_{r-1}$−1)I + J is non-singular, which gives uniqueness. Summing $\chi_L$ = Nc over all lines gives
 |L| = $\theta_{r-1}$x; summing the line sums through P gives $u_P$ = $\theta_{r-1}c_P$ + $\sum_{Q\ne P}$ $c_Q$; and
-|L| = $\sum_\ell$ $\chi_L$(ℓ)² = $c^T$ $N^T$ N c = ($\theta_{r-1}$−1)Σ $c_P^{2}$ + x². ■
+|L| = $\sum_\ell$ $\chi_L$(ℓ)² = $c^T$ $N^T$ N c = ($\theta_{r-1}$−1)Σ $c_P^{2}$ + x². *q.e.d.*
 
 In PG(4,q) this reads |L| = θ₃C with C = Σ $c_P$; a solid T has parameter $x_T$ = c(T) = $\sum_{P\in T}c_P$ ∈ ℤ;
 a plane π contains $m_\pi$ = (q+1)c(π) lines of L; a point P lies on $\sigma_P$ = (θ₃−1)$c_P$ + C lines of L; and
@@ -94,7 +94,7 @@ for P ∈ T, P ∈ π,
 and C + qr/(q+1) ∈ ℤ. (b) For every point P there is $k_P$ ∈ ℤ with q(q+1)$c_P$ = (q+1)$k_P$ − r; for
 P ∈ π, $n_P^\pi$ = $k_P$ + $j_\pi$ ∈ [0, q+1], where $j_\pi$ = ($m_\pi$ − r)/(q+1) ∈ ℤ.
 
-*Proof.* [1, Lemmas 2.2 and 2.3]. ■
+*Proof.* [1, Lemmas 2.2 and 2.3]. *q.e.d.*
 
 We call r the residue, $k_P$ the index of P and $j_\pi$ the type of π; a plane of type j has weight sum
 c(π) = j + r/(q+1) and j ≥ 0.
@@ -108,14 +108,14 @@ degrees and plane degrees.
 *Proof.* (a) The weights restricted to H have all line sums 0, and r−1 ≥ 2, so they vanish by the
 non-singularity of Lemma 2.1; then $u_P$ = x. (b) A line of H has q+1 points of H, a line not in H one
 point of H and q others, so the weight sums are 1 and 0. (c) The parameter of Line(H) is
-θ₂/(q+1) − q³/(q(q+1)) = 1, that of all lines is q²+1. ■
+θ₂/(q+1) − q³/(q(q+1)) = 1, that of all lines is q²+1. *q.e.d.*
 
 **Lemma 2.4.** A set of affine lines of AG(r,q) is a class in the sense of [9, 8] (its characteristic
 vector is a linear combination of affine point pencils) if and only if it is a line class of PG(r,q),
 and then its weights vanish on H∞.
 
 *Proof.* Extending affine weights by 0 on H∞ keeps every affine line sum and gives sum 0 on the lines
-of H∞; conversely Lemma 2.3(a). ■
+of H∞; conversely Lemma 2.3(a). *q.e.d.*
 
 **Lemma 2.5 (counting a two-intersection set).** Let X be a set of points of AG(r,q), every line
 meeting it in m or in n points. Then
@@ -123,7 +123,7 @@ meeting it in m or in n points. Then
   |X|² − |X|(1 + $\theta_{r-1}$(m+n−1)) + mn $q^{r-1}\theta_{r-1}$ = 0.  (1)
 
 *Proof.* $\sum_\ell$ (|ℓ∩X|−m)(|ℓ∩X|−n) = 0 over the $q^{r-1}\theta_{r-1}$ affine lines, with $\sum_\ell$|ℓ∩X| = $\theta_{r-1}$|X|
-and $\sum_\ell$|ℓ∩X|(|ℓ∩X|−1) = |X|(|X|−1). ■
+and $\sum_\ell$|ℓ∩X|(|ℓ∩X|−1) = |X|(|X|−1). *q.e.d.*
 
 ## 3. Affine sets are line classes with two weights
 
@@ -148,7 +148,7 @@ By Lemma 2.1, $L_X$ is a class, with parameter α|X| + β($q^r-$|X|) = (|X|−$m
 points of weight α. An affine line with k points in X has sum kα + (q−k)β ∈ {0,1}, so k takes at most
 two values m < n, with k = n exactly on the lines of L. If only one value occurred, L would be empty
 or all affine lines; by uniqueness its weights would then be 0, respectively 1/q, on every affine
-point, contradicting the two values. Hence X is of type (m,n) and L = $L_X$. ■
+point, contradicting the two values. Hence X is of type (m,n) and L = $L_X$. *q.e.d.*
 
 **Remark 3.1.** (1) The complement AG(r,q) ∖ X has type (q−n, q−m), and its class is the set of affine
 lines not in $L_X$. (2) A point P ∈ H∞ has degree x, and the $q^{r-1}$ affine lines through it partition
@@ -175,14 +175,14 @@ the same number k of points has k ∈ {0,q}, and 0 < m < n < q. By (1) for r = 2
 |Y|² − q²|Y| + q²(q²−1)/4 = 0, |Y| = (q² ± q)/2. The number of lines of $L_X$ through P inside π is
 (|Y| − mq)/s = (±q + sq)/(2s) = s(s±1)/2, which is n or m. So T meets every line of the quotient in m
 or n points, and both occur, since a set meeting every line of AG(r−1,q), r−1 ≥ 2, in one fixed
-number of points meets it in 0 or q. ■
+number of points meets it in 0 or q. *q.e.d.*
 
 For q = 9 we have s = 3, (m,n) = (3,6), |X| ∈ {351,378} and x ∈ {36,45} when r = 3. **Corollary 3.**
 A set of type (3,6) in AG(3,9) gives line classes of PG(3,9) with parameters 36, 37, 45 and 46: $L_X$
 and $L_X$ ∪ Line(H∞), and their complements. So 36 and 37 would both be realised: this is the exceptional case of [1, Theorem F], and the four pairs of [1, Remark 9.1(2)] would be the only ones left.
 
 *Proof.* Theorem 2 with r = 3 gives parameter 36 (351 points) or 45 (378); Lemma 2.3(c) adds
-Line(H∞) (37, 46) and takes complements (45, 46 and 37, 36). ■
+Line(H∞) (37, 46) and takes complements (45, 46 and 37, 36). *q.e.d.*
 
 **Remark 4.1.** A direct enumeration of 0 ≤ m < n ≤ 9, 1 ≤ |X| ≤ 728 under (1), the integrality of
 the two affine degrees and of the number of n-lines, and x ∈ {36,45}, leaves only (3,6,351) and
@@ -219,7 +219,7 @@ through P₀ has weight sum −2/5 + (4·3−6)/15 = 0; another line with k poin
 set of type (2,5) of PG(2,9); counting points and pairs on its 91 lines gives |σ∩Z|² − 61|σ∩Z| + 910 = 0,
 so |σ∩Z| ∈ {26,35}, and the degree of σ in L′ is (50|σ∩Z| − 910)/15 ∈ {26,56}. By Lemma 2.3(c) the
 dual of L′ is a class with parameter 36, no line in the plane $P_{0}^\delta$, and exactly two degrees, 26 and
-56, elsewhere; by Theorem 1 the points of degree 56 form a set of type (3,6) in AG(3,9). ■
+56, elsewhere; by Theorem 1 the points of degree 56 form a set of type (3,6) in AG(3,9). *q.e.d.*
 
 So a set of type (3,6) in AG(3,9) is a pointed version of the sets of type (2,5) that Marshall
 excluded [16]: the 91 lines through P₀ meet Z in 3 points instead of 2 or 5. Marshall's search does
@@ -257,7 +257,7 @@ meets X in a set of type (3,6) of S ∖ H ≅ AG(3,9), so |S∩X| ∈ {351,378},
 has parameter 36 or 45 (Theorem 2). The nine solids of a parallel class partition X, so
 351a + 378(9−a) = 3240 and a = 6. Planes: as in Section 4, |π∩X| ∈ {36,45}, with weight sums
 (3|π∩X| − 81)/9 ∈ {3,6}. In (b) every affine solid gains the 91 lines of its plane at infinity, and H
-gains all its lines. ■
+gains all its lines. *q.e.d.*
 
 The 62 non-zero unknowns of the resulting counts — the numbers of points of each index, solids of
 each parameter and planes of each type, and the three kinds of incident pairs — are written down in
@@ -273,7 +273,7 @@ certificates of [1] for those sets.
 display and the rows of [1, Lemma 9.2] — excludes the four pairs.
 
 *Proof.* The counts of Proposition 5.1 are a non-negative integer solution of that system at each of
-the four pairs, as evaluated in Section 13; a certificate would exclude every solution. ■
+the four pairs, as evaluated in Section 13; a certificate would exclude every solution. *q.e.d.*
 
 Theorem 5.2 is the precise form of Theorem D(a) of the author's earlier draft, which this paper replaces. It is not in contradiction with Theorem
 7.3: what excludes the pairs is the integrality of the solid types together with [AG39], neither of
@@ -292,7 +292,7 @@ a, b, c points of index 2, −1, $k_H$ has a+b+c = 10 and index sum 2a − b + $
 {r, r+9}; in both cases this forces c ≡ 1 (mod 3), in particular c ≥ 1. So the 820 = θ₃ points of
 index $k_H$ meet every line, and by the theorem of Bose and Burton [3] they form a hyperplane H. A line
 of H has c = 10, a = 0 and index sum $10k_H$, so it lies in L exactly when r = 1. Every other line has
-c = 1, hence a ∈ {3,6}, and it lies in L exactly when a = 6. ■
+c = 1, hence a ∈ {3,6}, and it lies in L exactly when a = 6. *q.e.d.*
 
 This makes precise the remark in [1, §9] on its integer solutions at these pairs.
 
@@ -315,7 +315,7 @@ $\sum_i$ $y_i$·$\mathrm{side}_i$ + $\mathrm{max\_box}$(e − $A^T$ y)·z is eva
 (one file per pair and implementation), and the same script with `CHECK=file` rebuilds the system and
 re-evaluates the bound from the stored multipliers without any solver; as a control, the same
 multipliers give bounds above 10⁶ when the exclusion is dropped. Since the $n_k$ are integers,
-$n_k$ = 0 for k ∉ {−1, $k_H$, 2}, and Lemma 5.3 applies. ■
+$n_k$ = 0 for k ∉ {−1, $k_H$, 2}, and Lemma 5.3 applies. *q.e.d.*
 
 Both exclusions are needed, on the evidence of two recorded controls of the earlier draft: with only
 N₄₀ = 0 the floating-point optimum is 5353.5, and with N₄₁ = N₅₆ = 0 (the second control) it is 5412.9.
@@ -329,7 +329,7 @@ question whether a class at these pairs can have such a section.
 
 *Proof.* If 36 and 37 are not both realised, [1, Theorem F] applies. Otherwise only the four pairs
 survive [1, Remark 9.1(2)]; a class there without such sections is $L_X$ or $L_X$ ∪ Line(H) by Theorem
-6.1, and X restricts to a set of type (3,6) in an affine solid, which does not exist by [AG39]. ■
+6.1, and X restricts to a set of type (3,6) in an affine solid, which does not exist by [AG39]. *q.e.d.*
 
 **Remark 6.3.** Without the exclusion the relaxation does not force three indices. At (0, 287 820),
 maximising $\sum_{k\notin\{-1,0,2\}}$ $n_k$ over the line–flag system gives 5412.9 (floating point), with the
@@ -369,7 +369,7 @@ rows plus the Lemma 9.2 rows); Section 13 keeps the two apart.
 **Lemma 7.1.** For a plane π of type j the parameters of the ten solids through π sum to
 C + 9j + 9r/10.
 
-*Proof.* $\sum_{T\supset \pi }$ $x_T$ = $\sum_{T\supset \pi }$ $\sum_{P\in T}$ $c_P$ = 10c(π) + (C − c(π)) = C + 9c(π), and c(π) = j + r/10. ■
+*Proof.* $\sum_{T\supset \pi }$ $x_T$ = $\sum_{T\supset \pi }$ $\sum_{P\in T}$ $c_P$ = 10c(π) + (C − c(π)) = C + 9c(π), and c(π) = j + r/10. *q.e.d.*
 
 We keep, for every j, a variable $y_{j,p}$ ≥ 0 for each multiset p of ten admissible solid parameters
 with the right sum, and the rows $\sum_p$ $y_{j,p}$ = $M_j$ and $\sum_p$ $\mathrm{mult}_x$(p) $y_{j,p}$ = $e_{x,j}$. At
@@ -386,7 +386,7 @@ $p_{-1}$, p₀, p₂; they give p₀ = 820 + (1/2)(9x − (9/10)(91x − x²)), 
 x ∈ {40,41}. A line of T with u points of index 0 and t of index 2 has index sum 3t + u − 10 ∈ {0,9},
 so u ∈ {1,4,7,10}: the index-0 points meet every line. For x ∈ {40,41} this contradicts Bose–Burton
 [3]; for x ∈ {36,45} they form a plane π, every line not in π has 3t − 9 ∈ {0,9}, so the index-2
-points form a set of type (3,6) in T ∖ π ≅ AG(3,9), contradicting [AG39]. ■
+points form a set of type (3,6) in T ∖ π ≅ AG(3,9), contradicting [AG39]. *q.e.d.*
 
 ### 7.4 Solid types and the master relaxation
 
@@ -435,7 +435,7 @@ L = 287 820 (145 and 39 nodes) and for x = 45 and 56 at L = 309 960 (95 and 7 no
 in total. No listed type had to be excluded.
 
 So every column has non-positive coefficient or lies in T₀, the certificate holds for the full
-master, and the master is infeasible. ■
+master, and the master is infeasible. *q.e.d.*
 
 With step 4 the verification uses no floating point and no external solver: only the construction of
 the master and rational arithmetic. The certificates (types, y as exact fractions, δ) are
@@ -486,7 +486,7 @@ Cameron–Liebler line class of PG(n,9), n ≥ 4, is trivial.
 *Proof.* This is [1, Theorem F] together with its residue analysis: for the two possible sets A =
 {26,30,32,36} and A = {26,30,32,37}, the residues other than 0, 1, 5, 6 are impossible, r ∈ {5,6} is
 refuted by the sieve and the certificates, and r ∈ {0,1} has no non-negative real solution for the
-surviving pairs; see [1, §9.2–9.3]. ■
+surviving pairs; see [1, §9.2–9.3]. *q.e.d.*
 
 **Theorem 8.2.** Assume Marshall's theorem [16]. Then every Cameron–Liebler line class of PG(n,9),
 n ≥ 4, is trivial; every Boolean degree-one function on the Grassmann graph of k-spaces of PG(n',9),
@@ -497,7 +497,7 @@ of lines through a point, its complement, or the set of all lines.
 leaves exactly the pairs (0,287 820), (0,309 960), (1,295 282) and (1,317 422); Theorem 7.3 excludes
 the first two, and the last two are their complements (Lemma 2.3(b), with |L| = 605 242 − L). In both
 cases every class of PG(n,9), n ≥ 4, is trivial, and the two further statements are derived from that
-in [1, Theorem F] (Filmus's propagation and the affine dictionary of [8]). ■
+in [1, Theorem F] (Filmus's propagation and the affine dictionary of [8]). *q.e.d.*
 
 **Remark 8.3.** The notes' Section 1 gives an independent route to a part of this, using Marshall
 alone: if a set of type (3,6) existed in AG(n,9), n ≥ 4, the 6-secant directions at an affine point
@@ -599,7 +599,7 @@ element. If A = I, g is a translation and GL(3,9) is transitive on non-zero vect
 regular unipotent, g³(v) = v + N²b, so g has order 3 only if b ∈ ker N² = Im N, and then g has a
 fixed point and is conjugate to v ↦ J₃v. If A is a transvection we may take Nv = v₃e₁; conjugating by
 translations changes b by Im N = ⟨e₁⟩, and the centraliser of N acts on b + ⟨e₁⟩ with orbits {0},
-{b₃ = 0 ≠ b₂} and {b₃ ≠ 0}, which gives the remaining classes. ■
+{b₃ = 0 ≠ b₂} and {b₃ ≠ 0}, which gives the remaining classes. *q.e.d.*
 
 | p | generator | fixed points | orbits on points | orbits on lines | outcome |
 |---|---|---|---|---|---|
@@ -627,7 +627,7 @@ collineation of AG(3,9).
 none of the twelve fixes such a set. Nine classes are excluded locally: a fixed plane or a fixed
 direction carries an invariant planar set, and the planar sets of type (3,6) of AG(2,9) admit no
 symmetry of the five kinds that occur there (Lemma 11.3); the Baer involution is excluded by a join
-over the 13 planes defined over GF(3) through a fixed point; orders 7 and 13 by two solvers each. ■
+over the 13 planes defined over GF(3) through a fixed point; orders 7 and 13 by two solvers each. *q.e.d.*
 
 *This theorem is a corollary of [AG39]: the computation of [AG39] is unrestricted, so no set exists
 and every statement about its stabiliser is vacuous. The catalogue is kept because it classifies the
@@ -644,7 +644,7 @@ invariant and the other points on them come in pairs, so all of them meet Y in a
 points (if f ∈ Y) or all in an even number (if f ∉ Y); then |Y| = 1 + 10·2 = 21 or |Y| = 10·6 = 60, and
 neither is 36 or 45. The other statements are exhaustive computations over the orbits of the map on
 the 81 points, done twice, by CP-SAT with all solutions enumerated and by a separate depth-first
-enumerator in C; the counts agree. ■
+enumerator in C; the counts agree. *q.e.d.*
 
 The two planar (3,6)-sets of AG(2,9) are Penttila and Royle's [18], with automorphism groups of
 orders 2 and 3; Lemma 11.3 is a finite check on that list and a recomputation, not a new
@@ -677,7 +677,7 @@ weight ≥ 6, i.e. 9w + 10 ≥ 60; so all weights are 0 or 1, and at a point of 
 the ten lines through it are 0 or at least 5 and sum to 9, so one line carries all the weight. Thus
 every P ∉ Z lies in exactly one plane meeting Z in 40 points, and such a plane has 51 points outside Z;
 51 would divide |PG(3,9) ∖ Z| = 699, which is false. A non-empty complement has at least 183 points, and
-183 only for a set of type (0,3), whose plane sections would be maximal arcs. ■
+183 only for a set of type (0,3), whose plane sections would be maximal arcs. *q.e.d.*
 
 **Lemma 12.2.** Let r = 0, x ∈ {36,45}, and let T be a solid of PG(4,9) with parameter x whose indices
 lie in {−1,0,2,3}. Then T has at least 10 points of index 3.
@@ -685,7 +685,7 @@ lie in {−1,0,2,3}. Then T has at least 10 points of index 3.
 *Proof.* The moments give p₃ = t and p₀ = 91 + 2t, and the 91 + 3t points Z of index 0 or 3 meet every
 line in 1, 4, 7 or 10 points. By Lemma 7.2 t ≠ 0, and by the ternary blocking lemma t ∉ [1,8]; for
 t = 9 the set Z has 118 points, contains no plane, and is a Baer cone with vertex V over a Baer
-subplane, and nine points of index 3 lie three apiece on three cone lines, whose base points form a set M of three points in the Baer subplane β ≅ PG(2,3); the plane count of the notes then forces M to meet every line of β, which three points cannot do. ■
+subplane, and nine points of index 3 lie three apiece on three cone lines, whose base points form a set M of three points in the Baer subplane β ≅ PG(2,3); the plane count of the notes then forces M to meet every line of β, which three points cannot do. *q.e.d.*
 
 Lemma 12.1 is presumably close to known results on small blocking sets meeting every line in 1 (mod
 p) points (Sziklai, Szőnyi, Weiner); we have not found the statement in the literature and claim no

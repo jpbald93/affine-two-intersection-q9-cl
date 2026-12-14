@@ -68,10 +68,12 @@ statements.
 
 ## Publication
 
-Published as `v1.0.1` of this repository on the author's word, 13 December 2026; the release carries
-`paper/paper.pdf` and `PaperAG39B-deposit.zip`. v1.0.1 corrects the typesetting of the v1.0.0 PDF,
-which printed inline notation such as `q^{r-1}` and `L_X` literally; no text, number, theorem or
-computation was changed. The Zenodo record is the author's. The paper is licensed CC BY 4.0
+Published as `v1.0.2` of this repository, 14 December 2026; the release carries
+`paper/paper.pdf` and `PaperAG39B-deposit.zip`. v1.0.1 corrected the typesetting of the v1.0.0 PDF,
+which printed inline notation such as `q^{r-1}` and `L_X` literally; v1.0.2 replaces the black-square
+end-of-proof mark with an italic *q.e.d.* in the PDF and in `PAPER.md`, because the glyph rendered as a
+missing-glyph box in some Markdown viewers. No text, number, theorem or computation was changed in
+either revision. The Zenodo record is the author's. The paper is licensed CC BY 4.0
 (`LICENSE-paper.md`); the code is Apache 2.0 (`LICENSE-code.md`).
 
 ## Cite

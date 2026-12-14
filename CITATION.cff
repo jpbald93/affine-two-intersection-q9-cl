@@ -6,7 +6,7 @@ authors:
     given-names: Josh
     orcid: "https://orcid.org/0009-0002-1317-6489"
 date-released: 2026-12-13
-version: "1.0.1"
+version: "1.0.2"
 repository-code: "https://github.com/jpbald93/affine-two-intersection-q9-cl"
 license: CC-BY-4.0
 type: software
