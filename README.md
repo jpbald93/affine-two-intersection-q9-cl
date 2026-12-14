@@ -68,9 +68,9 @@ statements.
 
 ## Publication
 
-Repository pushed on the author's word, 13 December 2026. Tags, releases and the Zenodo record are the
-author's. The paper is licensed CC BY 4.0 (`LICENSE-paper.md`); the code is Apache 2.0
-(`LICENSE-code.md`).
+Published as `v1.0.0` of this repository on the author's word, 13 December 2026; the release carries
+`paper/paper.pdf` and `PaperAG39B-deposit.zip`. The Zenodo record is the author's. The paper is
+licensed CC BY 4.0 (`LICENSE-paper.md`); the code is Apache 2.0 (`LICENSE-code.md`).
 
 ## Cite
 

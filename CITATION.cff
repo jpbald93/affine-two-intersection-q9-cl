@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Affine two-intersection sets and the q = 9 Cameron–Liebler line classes in PG(n,9), n ≥ 4: a machine-checked reduction"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-13
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/affine-two-intersection-q9-cl"
+license: CC-BY-4.0
+type: software
+abstract: >-
+  The affine dictionary between two-intersection sets of AG(r,q) and Cameron–Liebler line classes with
+  two affine weights, the quotient construction, and the proof that no Cameron–Liebler line class of
+  PG(4,9) has residue 0 and size 287,820 or 309,960 (nor the complements at residue 1): an exact rational
+  Farkas certificate over a column-generation relaxation whose solid sections are integer index
+  distributions, with a solver-free exact branch and bound for the pricing step. Assuming Marshall's
+  computation, every Cameron–Liebler line class of PG(n,9), n >= 4, is trivial. The deposit carries the
+  certificates, the independent self-contained check, the full verification record, the prior-art gate,
+  two independent reviews and their triage, and the paper in the series' house format.
